@@ -1,0 +1,47 @@
+{
+  "status": {
+    "E1": "ejecutado",
+    "E2": "ejecutado",
+    "E3": "ejecutado",
+    "selection": "BCE de validación; test no participa en configuración ni umbral",
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "common_threshold": 0.5,
+    "grid": [
+      {
+        "h": 4,
+        "lr": 0.1
+      },
+      {
+        "h": 8,
+        "lr": 0.1
+      }
+    ],
+    "max_epochs": 200,
+    "patience": 25
+  },
+  "integration": {
+    "original": {
+      "rows": 1925,
+      "groups": 7,
+      "report_sha256": "5e32160eac4ceaefb6d885271b236faa0591898b815e7bff4166c4e4afc0e9a1"
+    },
+    "repeat": {
+      "rows": 1925,
+      "groups": 7,
+      "report_sha256": "5e32160eac4ceaefb6d885271b236faa0591898b815e7bff4166c4e4afc0e9a1"
+    },
+    "changed_metadata": {
+      "rows": 1925,
+      "groups": 7,
+      "report_sha256": "1cb1a77e023538cdf0a90c3404505dc08d51b73d7cd67429ef8d6004e12508a3"
+    },
+    "idempotent": true,
+    "updated_report": true,
+    "change": "Se cambia únicamente la nota de una fila en una copia de entrada; no se alteran predicciones ni etiquetas de test"
+  },
+  "preprocessing_seconds": 0.7046940000000177
+}

@@ -1,0 +1,24 @@
+{
+  "E1": "ejecutado",
+  "E2": "ejecutado",
+  "E3": "ejecutado",
+  "selection": "BCE de validación; test no participa en configuración ni umbral",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "common_threshold": 0.5,
+  "grid": [
+    {
+      "h": 4,
+      "lr": 0.1
+    },
+    {
+      "h": 8,
+      "lr": 0.1
+    }
+  ],
+  "max_epochs": 200,
+  "patience": 25
+}

@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "zip_extracted_to_fresh_directory": true,
+  "directory_name_includes_spaces": true,
+  "invoked_from_different_cwd": true,
+  "venv_location": "Entorno aislado externo a la copia; no se copió .venv",
+  "steps": [
+    {
+      "step": [
+        "ejecutar.py",
+        "--require-library"
+      ],
+      "returncode": 0,
+      "seconds": 15.116128911000033
+    },
+    {
+      "step": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.2625602540001637
+    },
+    {
+      "step": [
+        "build/probar_http.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.562483014999998
+    },
+    {
+      "step": [
+        "build/documentos.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.6356545839998944
+    },
+    {
+      "step": [
+        "build/presentaciones.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.7862374480000653
+    },
+    {
+      "step": [
+        "verificar_resultados.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.13428658500015445
+    }
+  ],
+  "result_check": {
+    "passed": true,
+    "errors": [],
+    "raw_rows": 1372,
+    "models": 7,
+    "predictions": 1925,
+    "max_probability_delta": 0.0,
+    "probability_atol": 1e-07,
+    "comparison": "Particiones y clases exactas; probabilidades con tolerancia; tiempos y metadatos no se comparan"
+  }
+}

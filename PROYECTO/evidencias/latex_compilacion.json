@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "engine": "tectonic.EXE",
+  "source": "informes/latex/main.tex",
+  "pdf": "Anteproyecto_botilleria_red_neuronal.pdf",
+  "method": "Compilación real desde fuentes LaTeX"
+}

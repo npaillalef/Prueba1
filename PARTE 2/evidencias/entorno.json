@@ -1,0 +1,10 @@
+{
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\PARTE 2\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "numpy": "2.3.5",
+  "runs_per_model": 3,
+  "timings": "Una medición por semilla; wall clock; no prueba de superioridad general",
+  "scikit_learn": "1.8.0"
+}

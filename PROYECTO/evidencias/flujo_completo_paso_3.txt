@@ -1,0 +1,12 @@
+{
+  "localhost_get": true,
+  "products_exported": 30,
+  "sale_decrements_stock": true,
+  "purchase_increments_stock": true,
+  "insufficient_stock_rejected": true,
+  "negative_quantity_rejected": true,
+  "invalid_csrf_rejected": true,
+  "temporary_database": true,
+  "server_stopped_after_test": true,
+  "scope": "Prueba HTTP automática; no se afirma inspección manual en navegador"
+}

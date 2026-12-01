@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "task": "XOR",
+  "probabilities": [
+    0.00022082731003735011,
+    0.9982374251849362,
+    0.9988199726656322,
+    0.0019582986442641
+  ],
+  "predictions": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "expected": [
+    0,
+    1,
+    1,
+    0
+  ],
+  "loss": 0.0012814811016421221,
+  "checks": "Funcionalidad no lineal; no demuestra generalización sobre datos reales"
+}

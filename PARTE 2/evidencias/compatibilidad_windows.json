@@ -1,0 +1,119 @@
+{
+  "target": "CPython 3.14 de 64 bits, Windows win_amd64",
+  "check": "Descarga con pip --only-binary=:all: --python-version 3.14 --platform win_amd64 --implementation cp --abi cp314 -r requirements.txt",
+  "download_passed": true,
+  "windows_execution_tested": false,
+  "note": "Verifica disponibilidad de distribuciones compatibles; no sustituye ejecutar el proyecto en Windows. Las ruedas no se incluyen en el ZIP.",
+  "files": [
+    {
+      "filename": "charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "bytes": 218705,
+      "sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4"
+    },
+    {
+      "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+      "bytes": 22399,
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+    },
+    {
+      "filename": "contourpy-1.4.0-cp314-cp314-win_amd64.whl",
+      "bytes": 240101,
+      "sha256": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d"
+    },
+    {
+      "filename": "cycler-0.12.1-py3-none-any.whl",
+      "bytes": 8321,
+      "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30"
+    },
+    {
+      "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "bytes": 18059,
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+    },
+    {
+      "filename": "fonttools-4.69.1-cp314-cp314-win_amd64.whl",
+      "bytes": 2974412,
+      "sha256": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a"
+    },
+    {
+      "filename": "joblib-1.6.0-py3-none-any.whl",
+      "bytes": 306115,
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+    },
+    {
+      "filename": "kiwisolver-1.5.1-cp314-cp314-win_amd64.whl",
+      "bytes": 72282,
+      "sha256": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255"
+    },
+    {
+      "filename": "matplotlib-3.10.8-cp314-cp314-win_amd64.whl",
+      "bytes": 8272719,
+      "sha256": "83d282364ea9f3e52363da262ce32a09dfe241e4080dcedda3c0db059d3c1f11"
+    },
+    {
+      "filename": "numpy-2.3.5-cp314-cp314-win_amd64.whl",
+      "bytes": 12919388,
+      "sha256": "e6a0bc88393d65807d751a614207b7129a310ca4fe76a74e5c7da5fa5671417e"
+    },
+    {
+      "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "bytes": 250910,
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    {
+      "filename": "packaging-25.0-py3-none-any.whl",
+      "bytes": 66469,
+      "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484"
+    },
+    {
+      "filename": "pandas-2.3.3-cp314-cp314-win_amd64.whl",
+      "bytes": 11109071,
+      "sha256": "1b07204a219b3b7350abaae088f451860223a52cfb8a6c53358e7948735158e5"
+    },
+    {
+      "filename": "pillow-12.0.0-cp314-cp314-win_amd64.whl",
+      "bytes": 7142916,
+      "sha256": "8dc232e39d409036af549c86f24aed8273a40ffa459981146829a324e0848b4b"
+    },
+    {
+      "filename": "pyparsing-3.3.3-py3-none-any.whl",
+      "bytes": 126420,
+      "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4"
+    },
+    {
+      "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+      "bytes": 92853,
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+    },
+    {
+      "filename": "pytz-2026.6-py2.py3-none-any.whl",
+      "bytes": 506321,
+      "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+    },
+    {
+      "filename": "reportlab-4.4.9-py3-none-any.whl",
+      "bytes": 1954401,
+      "sha256": "68e2d103ae8041a37714e8896ec9b79a1c1e911d68c3bd2ea17546568cf17bfd"
+    },
+    {
+      "filename": "scikit_learn-1.8.0-cp314-cp314-win_amd64.whl",
+      "bytes": 8096518,
+      "sha256": "56079a99c20d230e873ea40753102102734c5953366972a71d5cb39a32bc40c6"
+    },
+    {
+      "filename": "scipy-1.17.0-cp314-cp314-win_amd64.whl",
+      "bytes": 37053015,
+      "sha256": "3625c631a7acd7cfd929e4e31d2582cf00f42fcf06011f59281271746d77e061"
+    },
+    {
+      "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+      "bytes": 32091,
+      "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+    },
+    {
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "bytes": 348210,
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+    }
+  ]
+}

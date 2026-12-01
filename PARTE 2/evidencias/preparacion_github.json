@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "local_repository_only": true,
+  "remote_created": false,
+  "files_staged": 103,
+  "dotfiles_included": true,
+  "virtual_environment_excluded": true,
+  "demo_database_excluded": true,
+  "env_file_excluded": true
+}

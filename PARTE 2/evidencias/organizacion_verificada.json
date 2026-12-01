@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "main_folders": [
+    "PARTE 2",
+    "PROYECTO"
+  ],
+  "python_sources_parsed": 25,
+  "generators": {
+    "ejercicios": {
+      "document_source_resolves_new_paths": true,
+      "document_content_preserved": true,
+      "deck_content_preserved": true,
+      "editable_pptx_regenerated": true,
+      "slides": 12
+    },
+    "anteproyecto": {
+      "document_source_resolves_new_paths": true,
+      "document_content_preserved": true,
+      "deck_content_preserved": true,
+      "editable_pptx_regenerated": true,
+      "slides": 12
+    }
+  },
+  "app_database_within_project": true,
+  "manual_model_inference_max_delta": 1.1102230246251565e-16,
+  "scope": "Comprobación Windows de rutas, fuentes documentales, PPTX e inferencia con pesos guardados; sin reinstalación ni reentrenamiento completo. PDF existentes conservados.",
+  "full_training_after_reorganization": false
+}

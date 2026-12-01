@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+**/datos/brutos/*.txt -text
+*.pdf binary
+*.pptx binary
+*.png binary
+*.sqlite binary

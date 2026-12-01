@@ -1,0 +1,78 @@
+{
+  "steps": [
+    {
+      "step": [
+        "ejecutar.py",
+        "--require-library"
+      ],
+      "returncode": 0,
+      "seconds": 19.361643600001116
+    },
+    {
+      "step": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.5951868000011018
+    },
+    {
+      "step": [
+        "build/documentos.py"
+      ],
+      "returncode": 0,
+      "seconds": 138.2590769999988
+    },
+    {
+      "step": [
+        "build/presentaciones.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.3248487999990175
+    },
+    {
+      "step": [
+        "verificar_resultados.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.46287669999946957
+    }
+  ],
+  "completed": true,
+  "passed": true,
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "isolated_venv": true,
+    "packages": {
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "et_xmlfile": "2.0.0",
+      "fonttools": "4.69.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "openpyxl": "3.1.5",
+      "packaging": "25.0",
+      "pandas": "2.3.3",
+      "pillow": "12.0.0",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "reportlab": "4.4.9",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    },
+    "errors": [],
+    "passed": true
+  }
+}

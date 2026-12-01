@@ -1,0 +1,6 @@
+test_sale_purchase_and_rejection_preserve_inventory (test_inventario.InventoryTests.test_sale_purchase_and_rejection_preserve_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+OK

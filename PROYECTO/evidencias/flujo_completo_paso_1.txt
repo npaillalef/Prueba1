@@ -1,0 +1,6 @@
+[1/5] ejecutar.py --require-library
+[2/5] -m unittest discover -s tests -v
+[3/5] build/documentos.py
+[4/5] build/presentaciones.py
+[5/5] verificar_resultados.py
+Reproducción completa. Revise informes/, presentaciones/, reportes/ y evidencias/.

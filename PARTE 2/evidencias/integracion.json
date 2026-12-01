@@ -1,0 +1,20 @@
+{
+  "original": {
+    "rows": 1925,
+    "groups": 7,
+    "report_sha256": "5e32160eac4ceaefb6d885271b236faa0591898b815e7bff4166c4e4afc0e9a1"
+  },
+  "repeat": {
+    "rows": 1925,
+    "groups": 7,
+    "report_sha256": "5e32160eac4ceaefb6d885271b236faa0591898b815e7bff4166c4e4afc0e9a1"
+  },
+  "changed_metadata": {
+    "rows": 1925,
+    "groups": 7,
+    "report_sha256": "1cb1a77e023538cdf0a90c3404505dc08d51b73d7cd67429ef8d6004e12508a3"
+  },
+  "idempotent": true,
+  "updated_report": true,
+  "change": "Se cambia únicamente la nota de una fila en una copia de entrada; no se alteran predicciones ni etiquetas de test"
+}

@@ -1,0 +1,236 @@
+[
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 122,
+    "tp": 0,
+    "n": 275,
+    "accuracy": 0.5563636363636364,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [
+      "precision: denominador cero; se informa 0"
+    ],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        122,
+        0
+      ]
+    ],
+    "model": "mayoritaria",
+    "seed": 0,
+    "train_seconds": 0.0,
+    "inference_seconds": 0.0
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 0,
+    "tp": 122,
+    "n": 275,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        0,
+        122
+      ]
+    ],
+    "model": "propia",
+    "seed": 17,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 3.4438526000012644,
+    "inference_seconds": 0.001930099999299273,
+    "epochs_executed": 200,
+    "best_epoch": 198,
+    "validation_bce": 0.01145787086078926,
+    "warnings_library": []
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 1,
+    "tp": 121,
+    "n": 275,
+    "accuracy": 0.9963636363636363,
+    "precision": 1.0,
+    "recall": 0.9918032786885246,
+    "f1": 0.9958847736625515,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        1,
+        121
+      ]
+    ],
+    "model": "propia",
+    "seed": 29,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 3.4426633000002766,
+    "inference_seconds": 0.0018930000005639158,
+    "epochs_executed": 200,
+    "best_epoch": 196,
+    "validation_bce": 0.017505146321760704,
+    "warnings_library": []
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 2,
+    "tp": 120,
+    "n": 275,
+    "accuracy": 0.9927272727272727,
+    "precision": 1.0,
+    "recall": 0.9836065573770492,
+    "f1": 0.9917355371900827,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        2,
+        120
+      ]
+    ],
+    "model": "propia",
+    "seed": 43,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 3.4050145000001066,
+    "inference_seconds": 0.0019054000003961846,
+    "epochs_executed": 200,
+    "best_epoch": 200,
+    "validation_bce": 0.018240488059602437,
+    "warnings_library": []
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 1,
+    "tp": 121,
+    "n": 275,
+    "accuracy": 0.9963636363636363,
+    "precision": 1.0,
+    "recall": 0.9918032786885246,
+    "f1": 0.9958847736625515,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        1,
+        121
+      ]
+    ],
+    "model": "sklearn",
+    "seed": 17,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 0.7955832000006922,
+    "inference_seconds": 0.0001976000021386426,
+    "epochs_executed": 200,
+    "best_epoch": 200,
+    "validation_bce": 0.01601037408064834,
+    "warnings_library": []
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 2,
+    "tp": 120,
+    "n": 275,
+    "accuracy": 0.9927272727272727,
+    "precision": 1.0,
+    "recall": 0.9836065573770492,
+    "f1": 0.9917355371900827,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        2,
+        120
+      ]
+    ],
+    "model": "sklearn",
+    "seed": 29,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 0.7994636000003084,
+    "inference_seconds": 0.0001976000021386426,
+    "epochs_executed": 200,
+    "best_epoch": 200,
+    "validation_bce": 0.023587370308938226,
+    "warnings_library": []
+  },
+  {
+    "tn": 153,
+    "fp": 0,
+    "fn": 1,
+    "tp": 121,
+    "n": 275,
+    "accuracy": 0.9963636363636363,
+    "precision": 1.0,
+    "recall": 0.9918032786885246,
+    "f1": 0.9958847736625515,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        1,
+        121
+      ]
+    ],
+    "model": "sklearn",
+    "seed": 43,
+    "h": 8,
+    "lr": 0.1,
+    "train_seconds": 0.7981231000012485,
+    "inference_seconds": 0.0001990000018849969,
+    "epochs_executed": 200,
+    "best_epoch": 200,
+    "validation_bce": 0.015306868683698844,
+    "warnings_library": []
+  }
+]

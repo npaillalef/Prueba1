@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "engine": "tectonic.EXE",
+  "source": "informes/latex/main.tex",
+  "pdf": "Informe_ejercicios_INFB6052.pdf",
+  "method": "Compilación real desde fuentes LaTeX"
+}
+Fuentes LaTeX listas en informes/latex/main.tex

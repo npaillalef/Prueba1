@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "engine": "tectonic.EXE",
+  "source": "informes/latex/main.tex",
+  "pdf": "Informe_ejercicios_INFB6052.pdf",
+  "method": "Compilación real desde fuentes LaTeX",
+  "sources_ready": true,
+  "pdf_compiled_from_latex": true,
+  "status": "compilado"
+}

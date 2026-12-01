@@ -1,0 +1,4 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/PARTE 2/.venv",
+  "python.terminal.activateEnvironment": true
+}

@@ -1,0 +1,52 @@
+{
+  "completed": true,
+  "passed": true,
+  "steps": [
+    {
+      "folder": "PARTE 2",
+      "command": [
+        "reproducir.py",
+        "--todo"
+      ],
+      "returncode": 0,
+      "seconds": 160.26724630000172
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 0.2179071999998996
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "tests/probar_http.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.7401806000016222
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "build/documentos.py"
+      ],
+      "returncode": 0,
+      "seconds": 128.3374091000005
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "build/presentaciones.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.9961390999997093
+    }
+  ]
+}

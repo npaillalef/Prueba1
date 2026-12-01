@@ -1,0 +1,24 @@
+{
+  "rows": 1372,
+  "features": 4,
+  "missing": 0,
+  "non_finite": 0,
+  "duplicate_rows_after_first": 24,
+  "identical_groups": 1348,
+  "policy_duplicates": "Se conservan; cada grupo idéntico se asigna a una sola partición",
+  "class_counts": {
+    "0": 762,
+    "1": 610
+  },
+  "source": "https://archive.ics.uci.edu/dataset/267/banknote+authentication",
+  "source_content": "https://archive.ics.uci.edu/ml/machine-learning-databases/00267/data_banknote_authentication.txt",
+  "doi": "10.24432/C55P57",
+  "license": "CC BY 4.0",
+  "author": "Volker Lohweg (2012)",
+  "acquisition": "Contenido textual oficial materializado mediante lectura web; saltos de línea normalizados",
+  "recorded_utc": "2026-12-01T05:32:12.952373+00:00",
+  "file_bytes": 45030,
+  "sha256_local_copy": "50573e4d341c0c211668136a8b83b592b8dda436520785c3cc3d536fe407a157",
+  "label_semantics": "La ficha consultada no asigna significado verificable a 0/1; positivo=1 por convención",
+  "feature_units": "No informadas en la ficha; características derivadas de imágenes mediante wavelets"
+}

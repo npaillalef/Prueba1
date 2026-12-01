@@ -1,0 +1,100 @@
+{
+  "epsilon": 1e-05,
+  "atol": 1e-07,
+  "rtol": 1e-05,
+  "passed": true,
+  "checks": [
+    {
+      "parameter": "w1(0, 0)",
+      "analytic": 0.12206489412279131,
+      "numerical": 0.12206489412580622,
+      "absolute_error": 3.0149077678842673e-12,
+      "passed": true
+    },
+    {
+      "parameter": "w1(0, 1)",
+      "analytic": 0.13324462979765894,
+      "numerical": 0.13324462979635854,
+      "absolute_error": 1.3004042287434459e-12,
+      "passed": true
+    },
+    {
+      "parameter": "w1(1, 0)",
+      "analytic": 0.0064245092850752795,
+      "numerical": 0.006424509285674062,
+      "absolute_error": 5.987823084585564e-13,
+      "passed": true
+    },
+    {
+      "parameter": "w1(1, 1)",
+      "analytic": 0.009029492437631145,
+      "numerical": 0.00902949243708484,
+      "absolute_error": 5.46304321225044e-13,
+      "passed": true
+    },
+    {
+      "parameter": "w1(2, 0)",
+      "analytic": -0.09443175138153137,
+      "numerical": -0.09443175137957559,
+      "absolute_error": 1.9557827579674836e-12,
+      "passed": true
+    },
+    {
+      "parameter": "w1(2, 1)",
+      "analytic": -0.11775271936099331,
+      "numerical": -0.1177527193640948,
+      "absolute_error": 3.1014912860172217e-12,
+      "passed": true
+    },
+    {
+      "parameter": "b1(0,)",
+      "analytic": -0.018632892791446032,
+      "numerical": -0.01863289278425384,
+      "absolute_error": 7.192191286975458e-12,
+      "passed": true
+    },
+    {
+      "parameter": "b1(1,)",
+      "analytic": -0.004341638587593106,
+      "numerical": -0.004341638587535002,
+      "absolute_error": 5.810456282784315e-14,
+      "passed": true
+    },
+    {
+      "parameter": "b1(2,)",
+      "analytic": 0.03886827996576983,
+      "numerical": 0.03886827996124609,
+      "absolute_error": 4.5237424917132785e-12,
+      "passed": true
+    },
+    {
+      "parameter": "w2(0,)",
+      "analytic": -0.09235928188369949,
+      "numerical": -0.09235928188355834,
+      "absolute_error": 1.4115097979328084e-13,
+      "passed": true
+    },
+    {
+      "parameter": "w2(1,)",
+      "analytic": -0.17627480968025844,
+      "numerical": -0.17627480968784856,
+      "absolute_error": 7.59012297457673e-12,
+      "passed": true
+    },
+    {
+      "parameter": "w2(2,)",
+      "analytic": -0.16162455675731852,
+      "numerical": -0.16162455675483578,
+      "absolute_error": 2.4827362388180063e-12,
+      "passed": true
+    },
+    {
+      "parameter": "b2()",
+      "analytic": 0.009086624841512292,
+      "numerical": 0.009086624841447843,
+      "absolute_error": 6.444844657949034e-14,
+      "passed": true
+    }
+  ],
+  "max_absolute_error": 7.59012297457673e-12
+}

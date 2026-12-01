@@ -1,0 +1,12 @@
+test_partitions_and_no_identical_overlap (test_datos.DataTests.test_partitions_and_no_identical_overlap) ... ok
+test_scaler_fitted_only_on_training (test_datos.DataTests.test_scaler_fitted_only_on_training) ... ok
+test_all_gradients (test_red.MathematicalTests.test_all_gradients) ... ok
+test_extreme_logits (test_red.MathematicalTests.test_extreme_logits) ... ok
+test_reference_metrics (test_red.MathematicalTests.test_reference_metrics) ... ok
+test_simultaneous_update_reduces_small_case_loss (test_red.MathematicalTests.test_simultaneous_update_reduces_small_case_loss) ... ok
+test_validation_and_dimensions (test_red.MathematicalTests.test_validation_and_dimensions) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.019s
+
+OK
