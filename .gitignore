@@ -26,3 +26,12 @@ __pycache__/
 
 # PDF anteriores a la versión LaTeX
 **/informes/version_anterior/
+
+# Datos aportados por el usuario y resultados privados
+**/datos/privados/
+**/resultados/privados/
+# La fuente UCI completa se descarga por receta; se versiona el agregado sin clientes.
+**/datos/brutos/Online Retail.xlsx
+**/datos/brutos/online_retail.zip
+.ipynb_checkpoints/
+vista_presentacion/

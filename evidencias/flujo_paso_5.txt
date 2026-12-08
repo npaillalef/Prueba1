@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "errors": [],
+  "raw_rows": 1372,
+  "models": 7,
+  "predictions": 1925,
+  "pdfs_version_anterior": [],
+  "latex_pdf_pending": false,
+  "max_probability_delta": 6.661338147750939e-16,
+  "probability_atol": 1e-07,
+  "comparison": "Particiones y clases exactas; probabilidades con tolerancia; tiempos y metadatos no se comparan"
+}

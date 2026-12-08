@@ -1,0 +1,17 @@
+{
+  "python": "3.14.4",
+  "kernel": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\.venv\\Scripts\\python.exe",
+  "seccion": "491",
+  "packages": {
+    "jupyter": "1.1.1",
+    "ipykernel": "7.4.0",
+    "nbclient": "0.11.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "plotly": "7.2.0",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.8.0"
+  },
+  "passed": true
+}

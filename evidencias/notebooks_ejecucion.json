@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "kernel": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\.venv\\Scripts\\python.exe",
+  "utc": "2026-12-07T20:27:32.396460+00:00",
+  "notebooks": [
+    {
+      "notebook": "00_COMENZAR.ipynb",
+      "passed": true,
+      "code_cells": 2,
+      "seconds": 2.457538099999965
+    },
+    {
+      "notebook": "PARTE 2/notebooks/E1_Red_desde_cero.ipynb",
+      "passed": true,
+      "code_cells": 9,
+      "seconds": 17.062787399999706
+    },
+    {
+      "notebook": "PARTE 2/notebooks/E2_Datos_ETL.ipynb",
+      "passed": true,
+      "code_cells": 7,
+      "seconds": 3.3298134000001482
+    },
+    {
+      "notebook": "PARTE 2/notebooks/E3_Comparacion.ipynb",
+      "passed": true,
+      "code_cells": 5,
+      "seconds": 23.0909587000001
+    },
+    {
+      "notebook": "PARTE 2/notebooks/E4_Integracion.ipynb",
+      "passed": true,
+      "code_cells": 5,
+      "seconds": 2.509396200000083
+    },
+    {
+      "notebook": "PROYECTO/notebooks/Proyecto_Botilleria.ipynb",
+      "passed": true,
+      "code_cells": 9,
+      "seconds": 7.0808296000000155
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "doi": "10.24432/C5BW33",
+  "author": "Daqing Chen (2015)",
+  "license": "CC BY 4.0",
+  "tipo": "COMERCIO REAL ABIERTO - REINO UNIDO",
+  "raw_rows": 541909,
+  "raw_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "limitacion": "Comercio británico de otro dominio. No son ventas de alcohol en Chile. Sin inventario para estimar demanda perdida.",
+  "excluded_rows": 58259,
+  "duplicate_rows_removed": 5133,
+  "products": 24,
+  "days": 373,
+  "daily_rows": 8952,
+  "desde": "2010-12-01",
+  "hasta": "2011-12-08",
+  "selection_until": "2011-06-05",
+  "selection_rule": "Top unidades entre productos con >=40 días activos, usando solo primer 50% del calendario, dentro de train.",
+  "zero_policy": "Producto sin transacción diaria se completa con 0 ventas registradas; no equivale a demanda 0 ni certifica apertura o stock.",
+  "personal_data": "No se leen ni se conservan identificadores de clientes."
+}

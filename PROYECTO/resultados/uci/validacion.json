@@ -1,0 +1,33 @@
+[
+  {
+    "modelo": "MLP (16,)",
+    "hidden": [
+      16
+    ],
+    "alpha": 0.01,
+    "mae_validacion": 252.7722137036599,
+    "epocas": 39,
+    "seleccionable": false
+  },
+  {
+    "modelo": "MLP (32, 16)",
+    "hidden": [
+      32,
+      16
+    ],
+    "alpha": 0.1,
+    "mae_validacion": 241.70829010717264,
+    "epocas": 32,
+    "seleccionable": true
+  },
+  {
+    "modelo": "Ultimos 7 dias",
+    "mae_validacion": 308.86543715846994,
+    "seleccionable": true
+  },
+  {
+    "modelo": "Promedio 28 dias",
+    "mae_validacion": 247.7042349726776,
+    "seleccionable": true
+  }
+]

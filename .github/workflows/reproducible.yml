@@ -1,4 +1,4 @@
-name: Reproducir entrega
+name: Jupyter y proyecto - Python 3.14
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -8,20 +8,20 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ['3.12', '3.14']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.14'
           cache: pip
-          cache-dependency-path: "PARTE 2/requirements.txt"
-      - run: python -m pip install -r "PARTE 2/requirements.txt"
-      - run: python -m pip check
-      - uses: wtfjoke/setup-tectonic@v4
-        with:
-          tectonic-version: 0.17.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: python reproducir_todo.py
+          cache-dependency-path: requirements.txt
+      - run: python instalar.py
+      - name: Pruebas y notebooks desde cero
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            .venv/Scripts/python.exe -X utf8 reproducir_todo.py --sin-pdf
+          else
+            .venv/bin/python -X utf8 reproducir_todo.py --sin-pdf
+          fi

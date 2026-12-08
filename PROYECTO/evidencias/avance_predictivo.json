@@ -1,0 +1,60 @@
+{
+  "demo": {
+    "modelo": "Promedio 28 dias",
+    "metricas_test": [
+      {
+        "modelo": "Ultimos 7 dias",
+        "mae": 7.382089552238806,
+        "rmse": 9.422583224724825,
+        "wape": 0.18552138034508628,
+        "n": 2010,
+        "seleccionado": false
+      },
+      {
+        "modelo": "Promedio 28 dias",
+        "mae": 5.991915422885572,
+        "rmse": 7.646274659542007,
+        "wape": 0.15058452113028256,
+        "n": 2010,
+        "seleccionado": true
+      },
+      {
+        "modelo": "MLP (32, 16)",
+        "mae": 7.961121763785393,
+        "rmse": 10.405243839710899,
+        "wape": 0.20007320261576192,
+        "n": 2010,
+        "seleccionado": false
+      }
+    ]
+  },
+  "uci": {
+    "modelo": "MLP (32, 16)",
+    "metricas_test": [
+      {
+        "modelo": "Ultimos 7 dias",
+        "mae": 338.49264705882354,
+        "rmse": 640.9371011628667,
+        "wape": 0.6612640651185061,
+        "n": 1632,
+        "seleccionado": false
+      },
+      {
+        "modelo": "Promedio 28 dias",
+        "mae": 292.0127144607843,
+        "rmse": 530.6239431399554,
+        "wape": 0.5704629518793393,
+        "n": 1632,
+        "seleccionado": false
+      },
+      {
+        "modelo": "MLP (32, 16)",
+        "mae": 321.5296816200896,
+        "rmse": 618.825100298654,
+        "wape": 0.6281259760641444,
+        "n": 1632,
+        "seleccionado": true
+      }
+    ]
+  }
+}

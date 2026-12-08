@@ -6,14 +6,14 @@
         "lr": 0.1,
         "validation_bce": 0.016549880080938478,
         "best_epoch": 195,
-        "train_seconds": 1.995783999998821
+        "train_seconds": 2.274449000000004
       },
       {
         "h": 8,
         "lr": 0.1,
         "validation_bce": 0.01145787086078926,
         "best_epoch": 198,
-        "train_seconds": 3.4438526000012644
+        "train_seconds": 3.8724646000000575
       }
     ],
     "selected": {
@@ -29,14 +29,14 @@
         "lr": 0.1,
         "validation_bce": 0.023766378283689656,
         "best_epoch": 200,
-        "train_seconds": 0.7772965999974986
+        "train_seconds": 1.0766686000001755
       },
       {
         "h": 8,
         "lr": 0.1,
         "validation_bce": 0.01601037408064834,
         "best_epoch": 200,
-        "train_seconds": 0.7955832000006922
+        "train_seconds": 0.9804677000001902
       }
     ],
     "selected": {

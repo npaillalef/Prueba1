@@ -1,0 +1,12 @@
+test_sale_purchase_and_rejection_preserve_inventory (test_inventario.InventoryTests.test_sale_purchase_and_rejection_preserve_inventory) ... ok
+test_views_product_creation_and_import_validation (test_panel.PanelTests.test_views_product_creation_and_import_validation) ... ok
+test_future_does_not_change_past_features (test_pronostico.ForecastTests.test_future_does_not_change_past_features) ... ok
+test_horizon_is_next_seven_days (test_pronostico.ForecastTests.test_horizon_is_next_seven_days) ... ok
+test_no_target_crosses_temporal_boundary (test_pronostico.ForecastTests.test_no_target_crosses_temporal_boundary) ... ok
+test_reject_missing_duplicate_and_negative_data (test_pronostico.ForecastTests.test_reject_missing_duplicate_and_negative_data) ... ok
+test_replenishment_respects_stock_pending_and_parameters (test_pronostico.ForecastTests.test_replenishment_respects_stock_pending_and_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.779s
+
+OK

@@ -1,0 +1,40 @@
+{
+  "horizonte_dias": 7,
+  "semilla": 2026,
+  "features": [
+    "suma7",
+    "media28",
+    "std28",
+    "semana_anterior",
+    "dia_sin",
+    "dia_cos",
+    "mes_sin",
+    "mes_cos",
+    "codigo"
+  ],
+  "dataset": "UCI Online Retail - comercio británico",
+  "politica": "Escala/one-hot/log-target ajustados en train. Selección por MAE de validación. Test reservado.",
+  "separacion": "fin de etiquetas de train < inicio de validación; fin de validación < inicio test",
+  "particiones": {
+    "train": {
+      "n": 4704,
+      "desde": "2010-12-28",
+      "hasta": "2011-07-11",
+      "fin_etiqueta": "2011-07-18"
+    },
+    "validacion": {
+      "n": 1464,
+      "desde": "2011-07-19",
+      "hasta": "2011-09-17",
+      "fin_etiqueta": "2011-09-24"
+    },
+    "test": {
+      "n": 1632,
+      "desde": "2011-09-25",
+      "hasta": "2011-12-01",
+      "fin_etiqueta": "2011-12-08"
+    }
+  },
+  "sha256_diario": "e45207d9fdbf48a2151bc97c2d875f70bd95fdb5e2ece634db3538ed661684ba",
+  "modelo_seleccionado": "MLP (32, 16)"
+}

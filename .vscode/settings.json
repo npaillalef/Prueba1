@@ -1,4 +1,10 @@
 {
-  "python.defaultInterpreterPath": "${workspaceFolder}/PARTE 2/.venv",
-  "python.terminal.activateEnvironment": true
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "notebook.lineNumbers": "on",
+  "notebook.markup.fontSize": 16,
+  "notebook.output.fontSize": 13,
+  "notebook.output.textLineLimit": 40,
+  "notebook.output.wordWrap": true,
+  "notebook.outline.showCodeCells": false
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "modelo": "Ultimos 7 dias",
+    "mae": 338.49264705882354,
+    "rmse": 640.9371011628667,
+    "wape": 0.6612640651185061,
+    "n": 1632,
+    "seleccionado": false
+  },
+  {
+    "modelo": "Promedio 28 dias",
+    "mae": 292.0127144607843,
+    "rmse": 530.6239431399554,
+    "wape": 0.5704629518793393,
+    "n": 1632,
+    "seleccionado": false
+  },
+  {
+    "modelo": "MLP (32, 16)",
+    "mae": 321.5296816200896,
+    "rmse": 618.825100298654,
+    "wape": 0.6281259760641444,
+    "n": 1632,
+    "seleccionado": true
+  }
+]

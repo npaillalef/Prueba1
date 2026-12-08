@@ -1,0 +1,7 @@
+{
+  "tipo": "SIMULADO",
+  "semilla": 2026,
+  "productos": 30,
+  "dias": 365,
+  "alcance": "Prueba funcional del flujo de botillería; no acredita ventas, demanda ni beneficios reales."
+}

@@ -1,0 +1,40 @@
+{
+  "horizonte_dias": 7,
+  "semilla": 2026,
+  "features": [
+    "suma7",
+    "media28",
+    "std28",
+    "semana_anterior",
+    "dia_sin",
+    "dia_cos",
+    "mes_sin",
+    "mes_cos",
+    "codigo"
+  ],
+  "dataset": "SIMULADO - botillería ficticia",
+  "politica": "Escala/one-hot/log-target ajustados en train. Selección por MAE de validación. Test reservado.",
+  "separacion": "fin de etiquetas de train < inicio de validación; fin de validación < inicio test",
+  "particiones": {
+    "train": {
+      "n": 5730,
+      "desde": "2026-01-04",
+      "hasta": "2026-07-13",
+      "fin_etiqueta": "2026-07-20"
+    },
+    "validacion": {
+      "n": 1770,
+      "desde": "2026-07-21",
+      "hasta": "2026-09-17",
+      "fin_etiqueta": "2026-09-24"
+    },
+    "test": {
+      "n": 2010,
+      "desde": "2026-09-25",
+      "hasta": "2026-11-30",
+      "fin_etiqueta": "2026-12-07"
+    }
+  },
+  "sha256_diario": "55ea14fbfa6761c0872ed8e4db25254164b0fa9c8a2d9bfea6b16aee048378f8",
+  "modelo_seleccionado": "Promedio 28 dias"
+}

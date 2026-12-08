@@ -1,67 +1,40 @@
-# Entrega INFB6052: dos partes
+# INFB6052 · Presentación en Jupyter y proyecto de botillería
 
-## Elige la carpeta que necesitas
+**Empieza por [00_COMENZAR.ipynb](00_COMENZAR.ipynb). Python 3.14 de 64 bits; un único entorno `.venv` en la raíz.**
 
-| Carpeta principal | Qué contiene | Por dónde empezar |
-| --- | --- | --- |
-| **[PARTE 2](PARTE%202/README.md)** | Ejercicios E1, E2, E3 y E4: código, datos, resultados, informe y presentación. | Abrir su README y el informe de ejercicios. |
-| **[PROYECTO](PROYECTO/README.md)** | Anteproyecto de botillería y un prototipo inicial de compras, ventas e inventario. | Abrir su README y el PDF del anteproyecto. |
+## Preparar VS Code
+1. Ejecuta `INSTALAR_JUPYTER.bat` una vez. Alternativa: `py -3.14 instalar.py`.
+2. Abre esta carpeta completa en VS Code. Extensiones: Python y Jupyter.
+3. Abre el notebook inicial y elige **.venv (Python 3.14)**. Si no aparece, selecciona el intérprete `.venv/Scripts/python.exe` desde el selector de kernels.
+4. Usa Restart Kernel / Run All. Cada notebook funciona de forma independiente; los resultados ya están guardados.
 
-**El proyecto es una propuesta con un avance inicial.** La red para pronosticar ventas se desarrollará después. Las redes ya entrenadas sobre datos de billetes pertenecen a los ejercicios de PARTE 2.
+| Notebook | Qué demuestra |
+|---|---|
+| [E1](PARTE%202/notebooks/E1_Red_desde_cero.ipynb) | Red propia, gradientes, XOR y entrenamiento |
+| [E2](PARTE%202/notebooks/E2_Datos_ETL.ipynb) | Calidad, ETL, particiones y gráficos |
+| [E3](PARTE%202/notebooks/E3_Comparacion.ipynb) | Comparación común con scikit-learn y tres semillas |
+| [E4](PARTE%202/notebooks/E4_Integracion.ipynb) | SQLite, idempotencia y reporte actualizable |
+| [Proyecto](PROYECTO/notebooks/Proyecto_Botilleria.ipynb) | Datos, regresión, test temporal y reposición |
 
-## Para mostrarlo al profesor
+Orden de exposición sugerido: E2 → E1 → E3 → E4 → Proyecto. Cada ejercicio identifica desarrollo, ejecución, análisis y justificación.
 
-1. Abre esta carpeta completa en VS Code.
-2. Para los ejercicios, entra en **PARTE 2**. Instala una vez con `INSTALAR_WINDOWS.bat` y luego usa `REPRODUCIR_TODO.bat`.
-3. Para el avance de la botillería, entra en **PROYECTO** y usa `INICIAR_BOTILLERIA.bat`. Abre http://127.0.0.1:8765 y registra una compra y una venta ficticias.
-4. Cada carpeta incluye **DEMOSTRACION.md** con pasos para explicar el código.
-
-Python admitido para los ejercicios: 3.12 o 3.14 de 64 bits. La instalación de sus dependencias requiere Internet; los datos abiertos ya están incluidos.
-
-## Nombres y GitHub
-
-Completa **equipo.json**, aquí en la raíz: nombres de ambos integrantes, carrera/sección y URL del repositorio. Es la configuración común de las dos partes. Al regenerar los documentos se actualizan las portadas y los guiones.
-
-Sube a GitHub el contenido completo de esta carpeta, conservando **PARTE 2**, **PROYECTO** y este README. Las carpetas que comienzan con punto contienen ajustes de GitHub y VS Code. Los entornos virtuales y la base personal de la demostración se excluyen con `.gitignore`.
-
-Con un repositorio remoto vacío, desde una terminal en esta carpeta:
-
+## Ejecutar y comprobar
+Desde la raíz, sin activar PowerShell:
 ```powershell
-git init
-git branch -M main
-git add .
-git status
-git commit -m "Entrega inicial organizada en PARTE 2 y PROYECTO"
-git remote add origin https://github.com/npaillalef/Prueba1.git
-git push -u origin main
+.\.venv\Scripts\python.exe ejecutar_notebooks.py
+.\.venv\Scripts\python.exe reproducir_todo.py --sin-pdf
 ```
+`REPRODUCIR_JUPYTER.bat` ejecuta los seis notebooks y guarda HTML para ensayo en `vista_presentacion/` (no se versiona). `REPRODUCIR_TODO.bat` añade la regeneración de los informes y presentaciones de la propuesta original; necesita Tectonic/LaTeX. Sus documentos originales se conservan como antecedentes; el estado actual está en notebooks y PROYECTO/AVANCE_ACTUAL.md.
 
-Si el repositorio es privado, concede acceso al profesor según las indicaciones del curso. El workflow de GitHub está preparado para ambas carpetas; no se ha ejecutado remotamente.
+## Proyecto operativo
+Ejecuta `PROYECTO/INICIAR_BOTILLERIA.bat` y abre http://127.0.0.1:8765. Si el puerto está ocupado, agrega `--port 8766` al lanzador.
+Incluye inventario, compras/ventas, historial, exportación, importación de ventas diarias, entrenamiento local, pronóstico, evaluación y sugerencia de reposición.
 
-## Regenerar todo, opcional
+**Dos fuentes separadas:** la botillería utiliza historial simulado de productos ficticios; el experimento UCI utiliza ventas abiertas de comercio británico. Ninguno acredita eficacia comercial de una botillería real. El método se selecciona con validación antes de test; se conserva la comparación aunque una referencia supere a la red.
 
-Tras instalar las dependencias en PARTE 2, el botón **REPRODUCIR_TODO.bat de la raíz** ejecuta los ejercicios, las pruebas del prototipo y los generadores de los dos informes y las dos presentaciones. Los informes se generan desde fuentes LaTeX; las presentaciones PDF mantienen su generador Python. Para compilar los informes localmente se necesita Tectonic o una distribución LaTeX. No hace falta Office.
+## Datos y privacidad
+Los CSV agregados UCI incluidos permiten ejecutar sin volver a descargar el Excel. La receta, licencia y hash están en PROYECTO/datos/uci/fuente.json y PROYECTO/DATOS.md. No se leen identificadores de clientes. Los datos aportados y sus modelos se guardan en carpetas privadas excluidas de Git. `.venv`, cachés y base personal de demo también se excluyen.
 
-En Linux/macOS, con Python 3.12 o 3.14:
-
-```bash
-python3 "PARTE 2/instalar.py"
-"PARTE 2/.venv/bin/python" reproducir_todo.py
-```
-
-Para crear otro ZIP después de sus cambios:
-
-```powershell
-& ".\PARTE 2\.venv\Scripts\python.exe" ".\PARTE 2\build\empaquetar.py"
-```
-
-El ZIP se guarda al lado de esta carpeta y conserva las dos partes. La asistencia de ChatGPT está declarada en los informes; ambos integrantes deben revisar y comprender lo que presentan.
-
-## Informes en LaTeX
-
-Cada parte tiene su propio proyecto en informes/latex/. Abre main.tex para editar y compilar; portada.tex, contenido.tex y referencias.tex son sus archivos de apoyo. Las imágenes se incluyen dentro de la carpeta, para poder subir el proyecto a Overleaf. Los dos informes PDF se compilaron desde sus fuentes LaTeX y se verificaron. Están en informes/ de cada parte.
-
-Las portadas incluyen Nicolas Paillalef y Matias Marquez, la asignatura Herramientas de Ciencias de Datos 491 y https://github.com/npaillalef/Prueba1.
-
-
-**Estado actual:** informes LaTeX compilados y verificados con los nombres, asignatura y URL del repositorio. La validación del PDF está en evidencias/latex_verificacion_pdf.json de cada parte.
+## Documentación y entrega
+Autores y URL están en `equipo.json`; asignatura Herramientas de Ciencias de Datos y sección 491 confirmadas; carrera no informada. Repositorio: https://github.com/npaillalef/Prueba1. Las nuevas comprobaciones se guardan en `evidencias/`. Los registros anteriores describen la versión inicial y no sustituyen los nuevos.
+La asistencia de ChatGPT está declarada. Ambos integrantes deben revisar el código, declarar sus aportes y ensayar la defensa.

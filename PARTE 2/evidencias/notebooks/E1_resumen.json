@@ -1,0 +1,77 @@
+[
+  {
+    "semilla": 17,
+    "tn": 153,
+    "fp": 0,
+    "fn": 0,
+    "tp": 122,
+    "n": 275,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        0,
+        122
+      ]
+    ]
+  },
+  {
+    "semilla": 29,
+    "tn": 153,
+    "fp": 0,
+    "fn": 1,
+    "tp": 121,
+    "n": 275,
+    "accuracy": 0.9963636363636363,
+    "precision": 1.0,
+    "recall": 0.9918032786885246,
+    "f1": 0.9958847736625515,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        1,
+        121
+      ]
+    ]
+  },
+  {
+    "semilla": 43,
+    "tn": 153,
+    "fp": 0,
+    "fn": 2,
+    "tp": 120,
+    "n": 275,
+    "accuracy": 0.9927272727272727,
+    "precision": 1.0,
+    "recall": 0.9836065573770492,
+    "f1": 0.9917355371900827,
+    "threshold": 0.5,
+    "positive_class": 1,
+    "warnings": [],
+    "confusion_matrix": [
+      [
+        153,
+        0
+      ],
+      [
+        2,
+        120
+      ]
+    ]
+  }
+]

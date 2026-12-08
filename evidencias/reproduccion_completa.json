@@ -1,0 +1,60 @@
+{
+  "completed": true,
+  "passed": true,
+  "utc": "2026-12-07T20:22:59.496852+00:00",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "kernel": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\.venv\\Scripts\\python.exe",
+  "pdf_regenerados": false,
+  "steps": [
+    {
+      "folder": "PARTE 2",
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 2.3450729000001047
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "seconds": 7.028230899999926
+    },
+    {
+      "folder": "PROYECTO",
+      "command": [
+        "tests/probar_http.py"
+      ],
+      "returncode": 0,
+      "seconds": 2.6870512000000417
+    },
+    {
+      "folder": "INFB6052_Botilleria",
+      "command": [
+        "ejecutar_notebooks.py"
+      ],
+      "returncode": 0,
+      "seconds": 63.75327719999996
+    },
+    {
+      "folder": "PARTE 2",
+      "command": [
+        "verificar_resultados.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.5599173000000519
+    }
+  ]
+}

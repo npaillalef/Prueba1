@@ -1,0 +1,52 @@
+Ejecutando 00_COMENZAR.ipynb
+Ejecutando PARTE 2/notebooks/E1_Red_desde_cero.ipynb
+Ejecutando PARTE 2/notebooks/E2_Datos_ETL.ipynb
+Ejecutando PARTE 2/notebooks/E3_Comparacion.ipynb
+Ejecutando PARTE 2/notebooks/E4_Integracion.ipynb
+Ejecutando PROYECTO/notebooks/Proyecto_Botilleria.ipynb
+[
+  {
+    "notebook": "00_COMENZAR.ipynb",
+    "passed": true,
+    "code_cells": 2,
+    "seconds": 3.370822600000338
+  },
+  {
+    "notebook": "PARTE 2/notebooks/E1_Red_desde_cero.ipynb",
+    "passed": true,
+    "code_cells": 9,
+    "seconds": 22.50127539999994
+  },
+  {
+    "notebook": "PARTE 2/notebooks/E2_Datos_ETL.ipynb",
+    "passed": true,
+    "code_cells": 7,
+    "seconds": 3.8571953000000576
+  },
+  {
+    "notebook": "PARTE 2/notebooks/E3_Comparacion.ipynb",
+    "passed": true,
+    "code_cells": 5,
+    "seconds": 22.624138499999844
+  },
+  {
+    "notebook": "PARTE 2/notebooks/E4_Integracion.ipynb",
+    "passed": true,
+    "code_cells": 5,
+    "seconds": 2.5036740000000464
+  },
+  {
+    "notebook": "PROYECTO/notebooks/Proyecto_Botilleria.ipynb",
+    "passed": true,
+    "code_cells": 9,
+    "seconds": 6.4744761000001745
+  }
+]
+C:\Users\Lolmen\Downloads\Entrega_INFB6052_Botilleria2\INFB6052_Botilleria\.venv\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
