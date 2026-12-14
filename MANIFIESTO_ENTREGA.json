@@ -9,7 +9,7 @@
     "E3": "ejecutado",
     "E4": "ejecutado y verificado en Jupyter",
     "proyecto": "inventario, importación, regresión temporal, evaluación y reposición implementados; validación comercial pendiente",
-    "informes_latex": "Informe final PDF con fuente LaTeX, presentación PDF y PowerPoint, guiones y arquitectura actual incorporados; antecedentes iniciales conservados.",
+    "informes_latex": "Informe final revisado de 18 páginas, fuente LaTeX, presentación y fuentes editables disponibles.",
     "python": "3.14",
     "kernel": ".venv",
     "seccion": "491"
@@ -23,8 +23,8 @@
     },
     {
       "path": ".github/workflows/reproducible.yml",
-      "bytes": 787,
-      "sha256": "62e5f53a796a94c9cc30314f6deea2598f33c39b0c97b1de065c4a3985716e4c"
+      "bytes": 1067,
+      "sha256": "20ad884be2e9f3c33c8d71ab56e0533fb32f559e2a05d09c38cd38f5bece3a60"
     },
     {
       "path": ".gitignore",
@@ -53,8 +53,8 @@
     },
     {
       "path": "GUION_DEFENSA_FINAL.md",
-      "bytes": 10186,
-      "sha256": "b6b9732c8575737cbd1c6a6fb3b8ea632e6690a25c78f32663c151ca9f890ab1"
+      "bytes": 10811,
+      "sha256": "58139ce12d1df5c582545168bbdd0020c697cfdd6403d1a1778980a88ea35c75"
     },
     {
       "path": "INSTALAR_JUPYTER.bat",
@@ -68,8 +68,8 @@
     },
     {
       "path": "LISTA_COMPROBACION_GUIA.md",
-      "bytes": 3530,
-      "sha256": "f5a7ff2095d20e400ebd0dedf6f8329563112aceb2eee3e826cbbdc857c3860b"
+      "bytes": 3811,
+      "sha256": "3a21497cbdda5505189d40aefff151a72d9f51920bdb44723b26ad48a575d582"
     },
     {
       "path": "PARTE 2/ANTES_DE_ENTREGAR.md",
@@ -648,8 +648,8 @@
     },
     {
       "path": "PROYECTO/README.md",
-      "bytes": 1700,
-      "sha256": "41d566218703047b92ace228bcf037d292fe1b5efc24cf418816ca62cbbbecd5"
+      "bytes": 2555,
+      "sha256": "2352f5c5863cf3902d155cf484addc827298f31a129d4bd4904257cf7d94ec2d"
     },
     {
       "path": "PROYECTO/build/documentos.py",
@@ -699,7 +699,7 @@
     {
       "path": "PROYECTO/evidencias/avance_predictivo.json",
       "bytes": 1399,
-      "sha256": "ef800de9e58a8470bdc0d28969e857843af1fb75043349231284b7036bcfdca5"
+      "sha256": "69b46a69b9d5fb3f36745e6440a53b03ebb0fbb4eb1dc27db87c1e120b3c6a0a"
     },
     {
       "path": "PROYECTO/evidencias/flujo_completo_paso_1.txt",
@@ -747,6 +747,11 @@
       "sha256": "ef52d3619c9716d0bbdba25aed054faa24c2eb9be558ee11ee02248c9bc01a73"
     },
     {
+      "path": "PROYECTO/evidencias/notebook_final_ejecucion.json",
+      "bytes": 303,
+      "sha256": "c888fa45ecbbe9d3b07e8d1572d242e6f1fddff9a8448559f51fd9f06e18e58c"
+    },
+    {
       "path": "PROYECTO/evidencias/prueba_http.json",
       "bytes": 385,
       "sha256": "9f62bf31417dbdcab22df92d24aa05382c0ed5532180926d5fe83e209f336e1b"
@@ -760,6 +765,26 @@
       "path": "PROYECTO/evidencias/reproduccion_completa.json",
       "bytes": 931,
       "sha256": "5df2d9aa80f1f84fdc4fe71013b58dee2b92c5dac9118cadd19f90f97df648fa"
+    },
+    {
+      "path": "PROYECTO/evidencias/revision_guia_final.json",
+      "bytes": 4721,
+      "sha256": "bc35764e56a386af006089e748731963548ec24e1f6504d8ec0dd7cfa2f72bc2"
+    },
+    {
+      "path": "PROYECTO/evidencias/verificacion_resultados_final.json",
+      "bytes": 969,
+      "sha256": "f46e9ab652c3322b39b8ca7d0a13acda002c1715529f433ca127d3c52db6380e"
+    },
+    {
+      "path": "PROYECTO/figuras_resultados/uci_eda_train.png",
+      "bytes": 75538,
+      "sha256": "fcee51812178b7a39dd169e92f3fb151e6d8230ace604110cb157c5ea6866abc"
+    },
+    {
+      "path": "PROYECTO/figuras_resultados/uci_serie_particiones.png",
+      "bytes": 168404,
+      "sha256": "22e3ab8184f8d34cc53a3d1d868757734aec60c42b18b3dbc4b18b38e489ba93"
     },
     {
       "path": "PROYECTO/informes/Anteproyecto_botilleria_red_neuronal.pdf",
@@ -803,8 +828,8 @@
     },
     {
       "path": "PROYECTO/notebooks/Proyecto_Botilleria.ipynb",
-      "bytes": 497564,
-      "sha256": "b3fe08c4f1aa430aa12303fbd84c3d8c6abf019defa8af7495d2ca3b32830a9d"
+      "bytes": 812104,
+      "sha256": "2a2b63c3c462b59c737a121c561e846b4ef54625e5dfe95fc87874d69c8319a6"
     },
     {
       "path": "PROYECTO/presentaciones/Presentacion_anteproyecto_botilleria.pdf",
@@ -847,14 +872,19 @@
       "sha256": "c9fbdc23daaf5c611f34546632fa248f1061333d5ca48d38b9ef6194570edf69"
     },
     {
+      "path": "PROYECTO/proyecto_botilleria/eda.py",
+      "bytes": 3956,
+      "sha256": "d522d9feda1124779db89ed705ee2437651edc958edb7c7d30178e6538ba6c97"
+    },
+    {
       "path": "PROYECTO/proyecto_botilleria/panel.py",
-      "bytes": 22132,
-      "sha256": "6ede100a1fe7817a63973dba880af2c66d46e397052e2432acbaa9f62e03a545"
+      "bytes": 22178,
+      "sha256": "c7ed473d0124dae2b071aa07e137066db6269f432f1eef93ebccd9f270fd9927"
     },
     {
       "path": "PROYECTO/proyecto_botilleria/pronostico.py",
-      "bytes": 10717,
-      "sha256": "1dbd86c29c932fa2f7f97104a9e55486211b66cda70b773cc1322c4a42a7bc53"
+      "bytes": 10844,
+      "sha256": "0878aaa8f669ec3938591965197693c94fe156d3261ef8ab45b47b287bcf6b2d"
     },
     {
       "path": "PROYECTO/resultados/demo/curvas.json",
@@ -864,7 +894,7 @@
     {
       "path": "PROYECTO/resultados/demo/manifiesto.json",
       "bytes": 1022,
-      "sha256": "f2e769747938f9fc6c49f277aa2ed85a928b923b33c21037c3d54f573873ef1b"
+      "sha256": "86b50aac7998d98027387ec8f71db1ee7bbd06a6ba90b333c18c2b3300525b2a"
     },
     {
       "path": "PROYECTO/resultados/demo/metricas.json",
@@ -902,9 +932,14 @@
       "sha256": "d06e9e537269aed41e1afd59f8232ad01c19a63f1d6bc0a7d678b9b6e554aa2f"
     },
     {
+      "path": "PROYECTO/resultados/uci/eda.json",
+      "bytes": 1254,
+      "sha256": "ac6184cdcbd0f98367d6d7431c9d8b2c568d25b9744ead5e6ebcc834e972b7e8"
+    },
+    {
       "path": "PROYECTO/resultados/uci/manifiesto.json",
       "bytes": 1026,
-      "sha256": "7444fdd3fe0ae1134e298762e0983ba6e65bf32ae2025cf044072d6ad7d60832"
+      "sha256": "006a0f158902427c2c41c2b3643ad3493f9a86f78daef9b0c84a7506e5b3982c"
     },
     {
       "path": "PROYECTO/resultados/uci/metricas.json",
@@ -948,18 +983,23 @@
     },
     {
       "path": "PROYECTO/tests/test_panel.py",
-      "bytes": 3020,
-      "sha256": "ed4c0e0a420f0fe3919a2962c1edfaa9ba2018a5d58cd77aa918a47fc7f86ec1"
+      "bytes": 3315,
+      "sha256": "9a3df18293f332e796c9cd608705e0c064b0089008f004cf703e247fadd0afb6"
     },
     {
       "path": "PROYECTO/tests/test_pronostico.py",
-      "bytes": 1859,
-      "sha256": "b5ddbac247c5d5e98207b06ecb88e391ce34772dce2e907c2243a3a503808727"
+      "bytes": 2611,
+      "sha256": "03e2c126e6362846745c6c11db4ca1c97576c50eae9263b2d59128c86c27185e"
+    },
+    {
+      "path": "PROYECTO/verificar_resultados.py",
+      "bytes": 4431,
+      "sha256": "4fa4ad9282e07f5c44469f03287641400e16f8875eb267998dbde5354274e9f8"
     },
     {
       "path": "README.md",
-      "bytes": 5313,
-      "sha256": "38384b01ab347cba8414b956e734302d4a7e72abf42605f687aa8de777a972e0"
+      "bytes": 6256,
+      "sha256": "579945a13fab0c93bc147befb470ac921700aa6d8301f624424e1728e60de13d"
     },
     {
       "path": "REPRODUCIR_JUPYTER.bat",
@@ -970,6 +1010,11 @@
       "path": "REPRODUCIR_TODO.bat",
       "bytes": 203,
       "sha256": "bb4b9feecc32721c576489d51403caed600b6892ca9040dcf70bec39a3753be5"
+    },
+    {
+      "path": "VERSION_ENTREGA.txt",
+      "bytes": 26,
+      "sha256": "5cda06b4aa55e7b58c6e1e1f352de565ad3b3c9ba242fc7efcd187564d477b6e"
     },
     {
       "path": "configurar_revision.py",
@@ -1032,19 +1077,29 @@
       "sha256": "950e0fb941821cb016c18f9dd503afcc786ea657994df862c2c4be19c8ffd439"
     },
     {
+      "path": "evidencias/verificacion_entorno_git.json",
+      "bytes": 3612,
+      "sha256": "e46f3f59db215aa8c92bad873774076a8094f966c4152e3a7caa3cf22330c8a7"
+    },
+    {
+      "path": "evidencias/verificacion_entorno_git.txt",
+      "bytes": 2572,
+      "sha256": "85e8cd64bed16cb4bbbfa0520651332a1477f76619adfca2b6f7d3e3376b274e"
+    },
+    {
       "path": "flujo_jupyter.py",
       "bytes": 2593,
       "sha256": "46fa1f6d293e6d059496c17d9698c88eb97a4bec7e01373f98d58e4c7eee5af5"
     },
     {
       "path": "informes/fuente_editable/proyecto_final.tex",
-      "bytes": 57754,
-      "sha256": "aa3bb5da4096b6ed64e7715176cdcbcdca40ea982f78e34f68e1c3388e8001dc"
+      "bytes": 61108,
+      "sha256": "613a2d310f2272ad5f219a3d993c58625977f98adc5a18f948a5f3867830fcf9"
     },
     {
       "path": "informes/proyecto_final.pdf",
-      "bytes": 304666,
-      "sha256": "567779b0fa0db9239cfe763a162e605d8a5be0cb32b64af2ba6e1bb81eb683e5"
+      "bytes": 204613,
+      "sha256": "f557619735f5d8e8e4dbbf7f133be9fa3ab08fddf2febc81fd75c584eb0586d3"
     },
     {
       "path": "instalar.py",
@@ -1088,15 +1143,17 @@
     },
     {
       "path": "verificar_entrega_git.py",
-      "bytes": 1336,
-      "sha256": "4261f9fc109b7741f797c0f959c0940ec7498e4b00476e559e45b07eb8fca4a2"
+      "bytes": 2819,
+      "sha256": "87f60c458909964b705f079036286c2314315547d724fc63b60d13e9e420d89a"
     }
   ],
   "scope": "Archivos versionados en Git. Los hashes y tamaños corresponden al contenido de los blobs: Git normaliza texto según .gitattributes. Excluye vistas HTML locales, entornos y datos privados.",
-  "actualizado_utc": "2026-12-14T21:58:11.600868+00:00",
+  "actualizado_utc": "2026-12-14T22:53:53.610670+00:00",
   "paquete_proyecto_final": {
     "archivo": "entrega_completa_proyecto_final_infb6052 (1).zip",
     "sha256": "95933fc1db2c09ea770da56799e4d6c3c23cd10e55bca041fc5c4c66dd456232",
     "archivos": 13
-  }
+  },
+  "version_entrega": "proyecto-final-2026-12-14",
+  "revision_guia": "PROYECTO/evidencias/revision_guia_final.json; defensa, revisión humana y correo pendientes del equipo."
 }

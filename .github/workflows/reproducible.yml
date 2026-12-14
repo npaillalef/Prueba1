@@ -21,7 +21,11 @@ jobs:
         shell: bash
         run: |
           if [ "$RUNNER_OS" = "Windows" ]; then
+            .venv/Scripts/python.exe -X utf8 verificar_entrega_git.py
             .venv/Scripts/python.exe -X utf8 reproducir_todo.py --sin-pdf
+            .venv/Scripts/python.exe -X utf8 PROYECTO/verificar_resultados.py
           else
+            .venv/bin/python -X utf8 verificar_entrega_git.py
             .venv/bin/python -X utf8 reproducir_todo.py --sin-pdf
+            .venv/bin/python -X utf8 PROYECTO/verificar_resultados.py
           fi

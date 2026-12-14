@@ -35,6 +35,6 @@
       "fin_etiqueta": "2011-12-08"
     }
   },
-  "sha256_diario": "e45207d9fdbf48a2151bc97c2d875f70bd95fdb5e2ece634db3538ed661684ba",
+  "sha256_diario": "1c2777981de582c32493247783fbb622b0dd4f6176e566fea0a8b7c0d28d24f9",
   "modelo_seleccionado": "MLP (32, 16)"
 }

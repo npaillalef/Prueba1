@@ -1,0 +1,125 @@
+{
+  "utc": "2026-12-14T22:53:53.375487+00:00",
+  "version": "proyecto-final-2026-12-14",
+  "guia": {
+    "archivo": "guia_proyecto_final.pdf",
+    "sha256": "b68bbc8231a0bf0a99e3087feaa67f8b15b97828afecd577ac2446b18b2e905f",
+    "paginas": 13
+  },
+  "alcance": "Revisión técnica y documental; no asigna una nota ni certifica preparación individual, revisión humana o envío de correo.",
+  "criterios": [
+    {
+      "id": "PF01",
+      "criterio": "Problema y continuidad",
+      "estado": "Revisado documentalmente",
+      "evidencia": "Informe, objetivos y matriz de continuidad."
+    },
+    {
+      "id": "PF02",
+      "criterio": "Fuentes y calidad",
+      "estado": "Comprobado sobre el agregado incluido",
+      "evidencia": "UCI, licencia CC BY 4.0, metadatos, receta y validación diaria."
+    },
+    {
+      "id": "PF03",
+      "criterio": "ETL/ELT",
+      "estado": "Ejecución representativa comprobada",
+      "evidencia": "CSV autorizado -> features -> modelos -> métricas y pronóstico persistidos."
+    },
+    {
+      "id": "PF04",
+      "criterio": "EDA",
+      "estado": "Comprobado y reforzado",
+      "evidencia": "EDA de entrenamiento, gráficos, estadísticas, interpretación y hash reproducibles."
+    },
+    {
+      "id": "PF05",
+      "criterio": "Arquitectura e integración",
+      "estado": "Comprobado",
+      "evidencia": "Código modular y pruebas HTTP con inventario, errores y exportación."
+    },
+    {
+      "id": "PF06",
+      "criterio": "Algoritmo y fundamento",
+      "estado": "Revisado documentalmente",
+      "evidencia": "Dimensiones, log1p, ReLU, pérdida, gradientes, Adam y reposición vinculados al código."
+    },
+    {
+      "id": "PF07",
+      "criterio": "Implementación",
+      "estado": "Comprobado en casos probados",
+      "evidencia": "9 pruebas, códigos ausentes rechazados y códigos con ceros iniciales preservados."
+    },
+    {
+      "id": "PF08",
+      "criterio": "Protocolo",
+      "estado": "Comprobado",
+      "evidencia": "Particiones temporales purgadas, transformaciones ajustadas en train y selección por validación."
+    },
+    {
+      "id": "PF09",
+      "criterio": "Resultados",
+      "estado": "Comprobado",
+      "evidencia": "Métricas recalculadas desde CSV y contrastadas con el modelo persistido. Una semilla e incertidumbre limitada declaradas."
+    },
+    {
+      "id": "PF10",
+      "criterio": "Reproducibilidad",
+      "estado": "Comprobado localmente",
+      "evidencia": "Python 3.14.4 en .venv, pip check, 10 celdas ejecutadas, pruebas y hash canónico estable."
+    },
+    {
+      "id": "PF11",
+      "criterio": "Discusión",
+      "estado": "Corregida y revisada",
+      "evidencia": "Se distingue resultado observado de hipótesis estacional; no se acredita mejora comercial."
+    },
+    {
+      "id": "PF12",
+      "criterio": "Tecnología y riesgos",
+      "estado": "Revisado documentalmente",
+      "evidencia": "Comparación por responsabilidades, costos sin precios inventados, privacidad y operación."
+    },
+    {
+      "id": "PF13",
+      "criterio": "Informe",
+      "estado": "Revisado visualmente",
+      "evidencia": "18 páginas A4, fuente editable, EDA y fórmulas sin desbordamientos de texto."
+    },
+    {
+      "id": "PF14",
+      "criterio": "GitHub y transparencia",
+      "estado": "Versión identificada",
+      "evidencia": "Documentos, código, fuentes, evidencias y etiqueta de versión; los aportes humanos requieren confirmación del equipo."
+    },
+    {
+      "id": "PF15",
+      "criterio": "Presentación y demostración",
+      "estado": "Pendiente de ensayo presencial",
+      "evidencia": "Guion 7+3+5; ejecución automatizada no acredita ensayo. Matizar hipótesis de la diapositiva 9."
+    },
+    {
+      "id": "PF16",
+      "criterio": "Defensa individual",
+      "estado": "Pendiente de cada integrante",
+      "evidencia": "Ambos deben explicar y defender decisiones, datos, código y límites."
+    }
+  ],
+  "pendientes_humanos": [
+    "Confirmar aportes, asistencia de IA y revisión humana declarados.",
+    "Ensayar 7 minutos de exposición, 3 de demo y 5 de preguntas; usar el guion Markdown actualizado.",
+    "Enviar personalmente los enlaces al correo docente hasta 2026-12-15 23:59 hora de Santiago.",
+    "Asistir ambos a la defensa del 2026-12-16, 09:00 a 11:00, Laboratorio de Clases."
+  ],
+  "presentacion": {
+    "pdf_paginas": 10,
+    "nota": "6-8 diapositivas es una sugerencia de la guía; el límite exigido es 15 minutos totales. En diapositiva 9, la explicación estacional debe defenderse como hipótesis."
+  },
+  "pruebas": {
+    "unitarias_proyecto": 9,
+    "http": true,
+    "notebook": true,
+    "metricas_y_modelos": true,
+    "pip_check": true
+  }
+}

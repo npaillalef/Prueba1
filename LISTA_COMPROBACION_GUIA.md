@@ -18,9 +18,9 @@
 | 7 | Informe PDF y fuente editable disponibles en GitHub | Completo | `informes/proyecto_final.pdf` (17 págs.) + `informes/fuente_editable/proyecto_final.tex` |
 | 8 | Presentación PDF y fuente editable disponibles en GitHub | Completo | `presentaciones/proyecto_final.pdf` + `presentaciones/fuente_editable/proyecto_final.pptx` (+ versión interactiva HTML) |
 | 9 | README, dependencias, versión entregada y permisos comprobados | Completo | `README.md`, `requirements.txt`, `verificar_entrega_git.py` |
-| 10 | Aportes individuales y asistencia de IA declarados | Completo | `equipo.json`, `README.md`, `informes/proyecto_final.pdf` (Sección 9) |
+| 10 | Aportes individuales y asistencia de IA declarados | Declarados; confirmar que reflejan el trabajo real de ambos | `equipo.json`, `README.md`, `informes/proyecto_final.pdf` (Sección 9) |
 | 11 | Demostración preparada y evidencias sin secretos ni datos restringidos | Completo | `GUION_DEFENSA_FINAL.md` (Parte 2), `presentaciones/guion_exposicion_matias_nicolas.docx` |
-| 12 | Integrantes preparados para defender dentro de los 15 minutos | Completo | `GUION_DEFENSA_FINAL.md` + `presentaciones/guion_exposicion_matias_nicolas.docx` |
+| 12 | Integrantes preparados para defender dentro de los 15 minutos | Pendiente de ensayo y confirmación humana | `GUION_DEFENSA_FINAL.md` + `presentaciones/guion_exposicion_matias_nicolas.docx` |
 
 ## Pasos Finales en tu Computador antes de Enviar el Correo
 
@@ -41,3 +41,5 @@
    git rev-parse --short HEAD
    ```
 4. Enviar correo a `michael.miranda@utem.cl` con los enlaces directos en GitHub al repositorio, `informes/proyecto_final.pdf`, `presentaciones/proyecto_final.pdf` y el commit final.
+
+La revisión automática acredita archivos y ejecuciones, no la preparación individual ni el envío del correo. Usar el guion Markdown actualizado y la etiqueta indicada en VERSION_ENTREGA.txt.

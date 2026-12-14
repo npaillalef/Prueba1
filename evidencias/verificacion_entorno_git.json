@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-14T22:38:31.094926+00:00",
+  "passed": true,
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+  "kernel_venv": true,
+  "records": [
+    {
+      "command": "python --version",
+      "returncode": 0,
+      "stdout": "Python 3.14.4",
+      "stderr": ""
+    },
+    {
+      "command": "python -c sys.executable",
+      "returncode": 0,
+      "stdout": "C:\\Users\\Lolmen\\Downloads\\Entrega_INFB6052_Botilleria2\\INFB6052_Botilleria\\.venv\\Scripts\\python.exe",
+      "stderr": ""
+    },
+    {
+      "command": "python -m pip check",
+      "returncode": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "command": "git status",
+      "returncode": 0,
+      "stdout": "On branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .github/workflows/reproducible.yml\n\tmodified:   00_COMENZAR.ipynb\n\tmodified:   GUION_DEFENSA_FINAL.md\n\tmodified:   LISTA_COMPROBACION_GUIA.md\n\tmodified:   PARTE 2/datos/analitica/clasificacion.sqlite\n\tmodified:   PARTE 2/evidencias/demo_actualizacion.sqlite\n\tmodified:   PARTE 2/evidencias/entorno.json\n\tmodified:   PARTE 2/notebooks/E1_Red_desde_cero.ipynb\n\tmodified:   PARTE 2/notebooks/E2_Datos_ETL.ipynb\n\tmodified:   PARTE 2/notebooks/E3_Comparacion.ipynb\n\tmodified:   PARTE 2/notebooks/E4_Integracion.ipynb\n\tmodified:   PARTE 2/resultados/calidad.json\n\tmodified:   PARTE 2/resultados/metricas.json\n\tmodified:   PARTE 2/resultados/resumen_semillas.json\n\tmodified:   PARTE 2/resultados/seleccion_validacion.json\n\tmodified:   PROYECTO/evidencias/avance_predictivo.json\n\tmodified:   PROYECTO/notebooks/Proyecto_Botilleria.ipynb\n\tmodified:   PROYECTO/proyecto_botilleria/panel.py\n\tmodified:   PROYECTO/proyecto_botilleria/pronostico.py\n\tmodified:   PROYECTO/resultados/demo/manifiesto.json\n\tmodified:   PROYECTO/resultados/uci/manifiesto.json\n\tmodified:   PROYECTO/tests/test_panel.py\n\tmodified:   PROYECTO/tests/test_pronostico.py\n\tmodified:   README.md\n\tmodified:   informes/fuente_editable/proyecto_final.tex\n\tmodified:   verificar_entrega_git.py\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tPROYECTO/figuras_resultados/\n\tPROYECTO/proyecto_botilleria/eda.py\n\tPROYECTO/resultados/uci/eda.json\n\tPROYECTO/verificar_resultados.py\n\tVERSION_ENTREGA.txt\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")",
+      "stderr": ""
+    },
+    {
+      "command": "git log --oneline -n 15",
+      "returncode": 0,
+      "stdout": "c5cba56 Incorporar entrega final del proyecto: informe, presentacion y guiones\n0eb9e01 Update carrera_seccion to include full course name\nf0885ef Presentar E1-E4 en Jupyter y avanzar botilleria con Python 3.14\n64ece78 Prueba 1 parte 1",
+      "stderr": ""
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "returncode": 0,
+      "stdout": "c5cba565bb5136a6a8278da7c1038b407b7b2ce7",
+      "stderr": ""
+    }
+  ],
+  "nota": "Git status documenta cambios locales; un retorno 0 no significa que el árbol esté limpio. La versión de entrega se identifica por etiqueta Git."
+}

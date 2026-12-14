@@ -153,7 +153,7 @@ def build_handler(db,token,quiet=False):
                     message='Producto agregado'
                 elif self.path=='/importar':
                     import pandas as pd
-                    frame=validate_daily(pd.read_csv(io.StringIO(get('csv'))))
+                    frame=validate_daily(pd.read_csv(io.StringIO(get('csv')), dtype={'codigo': str}))
                     from .pronostico import make_features,split_temporal
                     split_temporal(make_features(frame))
                     if not set(frame.codigo).issubset({r[0] for r in inventory(db)}):raise ValueError('Registre primero en el catálogo los códigos del CSV')
@@ -167,7 +167,7 @@ def build_handler(db,token,quiet=False):
                     private=(ROOT/'datos/privados/ventas_diarias.csv').exists()
                     path=ROOT/'datos'/('privados' if private else 'demo')/'ventas_diarias.csv'
                     if not path.exists():raise ValueError('Prepare el historial desde el notebook de proyecto o importe un CSV')
-                    train_forecast(pd.read_csv(path),ROOT/'resultados'/('privados' if private else 'demo'),'CSV aportado' if private else 'SIMULADO - botillería ficticia')
+                    train_forecast(pd.read_csv(path, dtype={'codigo': str}),ROOT/'resultados'/('privados' if private else 'demo'),'CSV aportado' if private else 'SIMULADO - botillería ficticia')
                     message='Entrenamiento y comparación terminados';view='pronostico'
                 return self.send(200,render(db,token,message,view))
             except (ValueError,KeyError,FileNotFoundError) as error:return self.send(400,render(db,token,str(error),error=True))

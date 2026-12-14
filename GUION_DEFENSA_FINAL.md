@@ -22,12 +22,12 @@
 
 ### Diapositiva 3 — Datos, Trazabilidad y EDA (1:15 – 2:15 · Habla Matías)
 
-> "Como no contamos con ventas reales de una botillería local, no inventamos datos comerciales. Separamos estrictamente dos dominios: primero, el conjunto abierto **UCI Online Retail** de comercio británico con licencia CC BY 4.0, donde limpiamos más de 541 mil filas y seleccionamos 24 productos usando solo el primer 50% del calendario para evitar fuga; segundo, una **simulación propia de 30 productos** durante 365 días para probar el flujo operativo de la botillería. Eliminamos `CustomerID` por privacidad, documentamos la política explícita de ceros —entendiendo que cero ventas registradas no significa demanda nula ni stock disponible— y a partir del EDA decidimos usar transformación `log1p`, variables cíclicas semanales y la métrica WAPE."
+> "Como no contamos con ventas reales de una botillería local, no inventamos datos comerciales. Separamos estrictamente dos dominios: primero, el conjunto abierto **UCI Online Retail** de comercio británico con licencia CC BY 4.0, donde limpiamos más de 541 mil filas y seleccionamos 24 productos usando solo el primer 50% del calendario para evitar fuga; segundo, una **simulación propia de 30 productos** durante 365 días para probar el flujo operativo de la botillería. No leemos ni conservamos `CustomerID`, documentamos la política explícita de ceros —entendiendo que cero ventas registradas no significa demanda nula ni stock disponible— y a partir del EDA decidimos usar transformación `log1p`, variables cíclicas semanales y la métrica WAPE."
 > *(Pase de posta: "Le doy la palabra a Nicolás para explicar la arquitectura técnica y la red neuronal.")*
 
 ### Diapositiva 4 — Arquitectura Real y Libre vs. Comercial (2:15 – 3:15 · Habla Nicolás)
 
-> "El sistema está organizado en cuatro módulos desacoplados en Python: `datos_ventas.py` ejecuta el ETL con trazabilidad SHA-256; `pronostico.py` construye las variables causales, entrena y compara modelos; `app.py` administra la base SQLite con llaves foráneas, restricciones `CHECK` y transacciones atómicas `BEGIN IMMEDIATE` para impedir stock negativo; y `panel.py` levanta un servidor web local en `127.0.0.1:8765` protegido con token CSRF. Al comparar este stack libre con una alternativa comercial equivalente —como Azure Data Factory, Azure SQL y Power BI—, recomendamos la solución local para una botillería única por su costo nulo de licencias y privacidad en disco, reservando la nube solo si el negocio escala a múltiples sucursales."
+> "El sistema está organizado en cuatro módulos desacoplados en Python: `datos_ventas.py` ejecuta el ETL con trazabilidad SHA-256; `pronostico.py` construye las variables causales, entrena y compara modelos; `app.py` administra la base SQLite con llaves foráneas, restricciones `CHECK` y transacciones atómicas `BEGIN IMMEDIATE` para impedir stock negativo; y `app.py` inicia el servidor y `panel.py` atiende la interfaz web local en `127.0.0.1:8765` protegido con token CSRF. Al comparar este stack libre con una alternativa comercial equivalente —como Azure Data Factory, Azure SQL y Power BI—, recomendamos la solución local para una botillería única por su costo nulo de licencias y privacidad en disco, reservando la nube solo si el negocio escala a múltiples sucursales."
 
 ### Diapositiva 5 — La Red Neuronal: Base E1–E4 y MLPRegressor (3:15 – 4:15 · Habla Nicolás)
 
@@ -48,7 +48,7 @@
 
 ### Diapositiva 9 — Discusión Crítica, Límites y Aportes (6:20 – 7:00 · Habla Matías)
 
-> "En conclusión, ¿por qué el promedio móvil de 28 días superó al MLP en la prueba de UCI? Porque el periodo de prueba coincide con el cuarto trimestre navideño en Reino Unido, un alza estacional que una red entrenada con menos de un año de historia no había visto antes, mientras el promedio de 28 días se adapta localmente al cambio de nivel. Reconocemos con claridad nuestras limitaciones: faltan datos reales de una botillería chilena, registro de quiebres de stock y variables de promociones. El trabajo se repartió entre Nicolás en código y análisis técnico, y yo en análisis de resultados, informes, presentación y revisión, declarando el apoyo verificado de ChatGPT y Gemini. Muchas gracias; damos paso a la demostración."
+> "En conclusión, ¿por qué el promedio móvil de 28 días superó al MLP en la prueba de UCI? Una posible explicación es el cambio de nivel del periodo de prueba y la escasa historia disponible. Es una hipótesis compatible con la serie; no hemos aislado el efecto de Navidad ni demostrado que cause la diferencia. El promedio utiliza observaciones recientes, pero este experimento no prueba superioridad general. Reconocemos con claridad nuestras limitaciones: faltan datos reales de una botillería chilena, registro de quiebres de stock y variables de promociones. El trabajo se repartió entre Nicolás en código y análisis técnico, y yo en análisis de resultados, informes, presentación y revisión, declarando el apoyo verificado de ChatGPT y Gemini. Muchas gracias; damos paso a la demostración."
 
 ## Parte 2 · Demostración Funcional en Vivo (3:00 minutos)
 
@@ -62,7 +62,7 @@
 
 2. **0:40 – 1:30 | Pruebas automáticas (casos normales y de error)**
 
-   * Ejecutar `python -m unittest discover -s PROYECTO/tests -v` y `python PROYECTO/tests/probar_http.py`.
+   * Desde la raíz: `Push-Location PROYECTO`; ejecutar `python -m unittest discover -s tests -v` y `python tests/probar_http.py`; volver con `Pop-Location`. Usar siempre `.venv`.
 
    * **Matías narra:** *"Todas las pruebas unitarias de inventario, no fuga temporal y reposición pasan, y la prueba HTTP confirma que el servidor rechaza cantidades negativas, stock insuficiente y tokens CSRF inválidos."*
 
@@ -77,7 +77,9 @@
 | Pregunta probable del docente | Quién responde mejor / Idea clave | 
 | ----- | ----- | 
 | *¿Cómo garantizan que no hay fuga de datos?* | **Ambos:** (1) selección de 24 SKU UCI solo en primer 50% del calendario, (2) brecha de 7 días con `assert` en `split_temporal()`, (3) `StandardScaler` y `OneHotEncoder` ajustados solo en `train`. | 
-| *¿Por qué el Promedio 28d le ganó al MLP en test UCI?* | **Matías:** El test cae en Q4 (navidad UK); con <1 año de datos el MLP no observó ese ciclo previo y extrapola con mayor varianza que un promedio móvil reciente. | 
-| *¿Cómo funciona `bce_logit` y por qué no usar `log(sigmoid(z))`?* | **Nicolás:** En extremos flotantes, `sigmoid(z)` se redondea a `0` o `1` y `log(0)` falla; \`max(z,0) - y\*z + log1p(exp(- | 
+| *¿Por qué el Promedio 28d le ganó al MLP en test UCI?* | **Ambos:** el cambio de nivel y la historia corta son hipótesis; no se aisló una causa. Se conserva la selección de validación y se informa el resultado desfavorable. |
+| *¿Cómo funciona `bce_logit` y por qué no usar `log(sigmoid(z))`?* | **Nicolás:** evita redondear la sigmoide a 0/1 y calcular log(0). Fórmula estable: `max(z,0) - y*z + log1p(exp(-abs(z)))`. Es un antecedente de E1; el proyecto usa pérdida cuadrática en escala log. |
 | *¿Qué pasa si cambia `lead_days` o `pending` en reposición?* | **Nicolás:** `replenishment()` recalcula `ceil((ŷ7/7)*(lead+review)+safety) - stock - pending` acotado a `>= 0`; asume tasa diaria constante si `lead+review != 7`. | 
-| *¿Por qué eligieron stack libre en vez de Azure?* | **Matías:** Para un local único el volumen (\~10 mil filas) corre en milisegundos en SQLite local con costo cero de licencias y total privacidad de datos. | 
+| *¿Por qué eligieron stack libre en vez de Azure?* | **Ambos:** para un local único el volumen actual permite ejecución local, sin licencias comerciales. Deben considerarse también respaldo, mantenimiento y seguridad; no afirmamos latencia ni capacidad que no medimos. |
+
+**Revisión de la guía:** en la diapositiva 9, presentar el cambio estacional como hipótesis, no causa demostrada. La guía no exige repetir E1-E4. Priorizar el proyecto en los 7 minutos y conservar esos antecedentes para preguntas. Este Markdown contiene el guion corregido; el DOCX conserva el borrador recibido.

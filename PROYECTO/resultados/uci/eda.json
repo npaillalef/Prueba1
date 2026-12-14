@@ -1,0 +1,28 @@
+{
+  "fuente": "datos/uci/ventas_diarias.csv",
+  "sha256_csv_normalizado_lf": "164864e5deb5293e62c2774541dcf9e3402b50320c233a80a45041e1e9402a77",
+  "alcance": "Estadísticas e histograma calculados solo hasta el último origen de entrenamiento; serie completa únicamente descriptiva.",
+  "train_hasta": "2011-07-11",
+  "n_productos": 24,
+  "registros_train_eda": 5352,
+  "proporcion_ceros_train": 0.3600523168908819,
+  "media_train": 59.23075485799701,
+  "mediana_train": 14.0,
+  "p95_train": 224.0,
+  "maximo_train": 4314.0,
+  "media_por_dia_semana_train": {
+    "0": 62.861979166666664,
+    "1": 90.03225806451613,
+    "2": 77.7578125,
+    "3": 89.01302083333333,
+    "4": 66.41145833333333,
+    "5": 0.0,
+    "6": 29.501302083333332
+  },
+  "interpretacion": [
+    "Los ceros y la cola de la distribución justifican describir ventas registradas, no demanda satisfecha o perdida.",
+    "La transformación log1p es coherente con asimetría y heterogeneidad; no se elige usando el error de test.",
+    "El calendario del comercio británico debe interpretarse por separado del patrón viernes-domingo impuesto en la simulación.",
+    "Picos y cambios de nivel son descriptivos; atribuir el fallo de la red a Navidad requiere pruebas adicionales."
+  ]
+}

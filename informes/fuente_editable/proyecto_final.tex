@@ -1,6 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\setlength{\emergencystretch}{2em}
 \renewcommand{\contentsname}{Índice general}
 \renewcommand{\tablename}{Cuadro}
 \renewcommand{\figurename}{Figura}
@@ -11,6 +13,8 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{xcolor}
@@ -58,6 +62,7 @@
   rulecolor=\color{primary!25},
   breaklines=true,
   columns=fullflexible,
+  showstringspaces=false,
   xleftmargin=4pt,
   xrightmargin=4pt
 }
@@ -73,11 +78,17 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}p{1.65cm}}
 
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 \begin{document}
 
 % ============================================================================
 % PORTADA
 % ============================================================================
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \thispagestyle{empty}
   \raggedright
@@ -102,7 +113,7 @@
     \textbf{\color{primary}Docente:}     & Dr.\ Ing.\ Michael Miranda Sandoval \\[6pt]
     \textbf{\color{primary}Fecha de entrega:} & 15 de diciembre de 2026 \\[6pt]
     \textbf{\color{primary}Repositorio GitHub:} & \url{https://github.com/npaillalef/Prueba1} \\[6pt]
-    \textbf{\color{primary}Rama evaluada:} & \texttt{main} (entrega final, diciembre de 2026) \\
+    \textbf{\color{primary}Rama evaluada:} & \texttt{proyecto-final-2026-12-14} \\
   \end{tabular}
 
   \vfill
@@ -111,8 +122,9 @@
     Documento elaborado en \LaTeX{} como fuente editable y PDF para la evaluación del Proyecto Final de INFB6052. Incluye código reproducible, pruebas automatizadas, evidencias de ejecución y trazabilidad con la Primera Prueba y Anteproyecto.
   \end{flushleft}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
-\tableofcontents
+{\setlength{\parskip}{0pt}\small\tableofcontents}
 \newpage
 
 % ============================================================================
@@ -132,7 +144,7 @@ Los beneficiarios directos son el encargado de compras y el administrador del lo
 
 \subsection{Pregunta de desarrollo, hipótesis y criterios de éxito}
 \begin{itemize}
-  \item \textbf{Pregunta verificable:} \textquestiondown{}Permite un pipeline local reproducible con variables históricas causales y validación temporal estricta entrenar y seleccionar modelos de pronóstico a 7 días que mejoren el error de reposición respecto de reglas base sencillas, integrándose en una aplicación operativa auditable?
+  \item \textbf{Pregunta verificable:} \textquestiondown{}Permite un pipeline local reproducible con variables históricas causales y validación temporal estricta entrenar y seleccionar modelos de pronóstico a 7 días que permitan contrastar el error de ventas respecto de reglas base sencillas, integrándose en una aplicación operativa auditable?
   \item \textbf{Hipótesis operativa:} Una red neuronal multicapa regularizada (\texttt{MLPRegressor}) entrenada sobre objetivo transformado con $\ln(1+y)$ y características rezagadas y cíclicas puede capturar patrones semanales y reducir el MAE en horizonte de 7 días frente a una referencia ingenua (\emph{Últimos 7 días}), aunque su ventaja frente a un promedio móvil de 28 días depende de la estabilidad del régimen de ventas.
   \item \textbf{Criterios de éxito definidos antes de evaluar:}
   \begin{enumerate}
@@ -168,22 +180,23 @@ Respecto del anteproyecto inicial, donde el entrenamiento de regresión y la eva
   \centering
   \caption{Matriz de continuidad entre el Anteproyecto y el Proyecto Final.}
   \label{tab:continuidad}
-  \small
-  \begin{tabularx}{\linewidth}{@{}YYYYp{1.9cm}Y@{}}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{@{}YYYYp{2.1cm}Y@{}}
     \toprule
     \textbf{Objetivo inicial} & \textbf{Objetivo final} & \textbf{Componente} & \textbf{Evidencia} & \textbf{Estado} & \textbf{Justificación del cambio} \\
     \midrule
-    Registrar catálogo, compras y ventas en SQLite local con interfaz web. & Se mantiene y amplía con exportación, importación CSV validada y vistas de evaluación. & \texttt{PROYECTO/ proyecto\_botilleria/ app.py}, \texttt{panel.py} & \texttt{evidencias/ prueba\_http.json}, \texttt{tests/ test\_inventario.py}, \texttt{test\_panel.py} & Implementado & Se integró el panel de pronóstico y reposición en la misma aplicación local para cerrar el flujo operativo. \\
+    Registrar catálogo, compras y ventas en SQLite local con interfaz web. & Se mantiene y amplía con exportación, importación CSV validada y vistas de evaluación. & \path{PROYECTO/proyecto_botilleria/app.py}, \path{panel.py} & \path{evidencias/prueba_http.json}, \path{tests/test_inventario.py}, \path{test_panel.py} & Implementado & Se integró el panel de pronóstico y reposición en la misma aplicación local para cerrar el flujo operativo. \\
     \midrule
-    Diseñar ETL trazable para ventas minoristas abiertas y separar datos simulados. & Pipeline ejecutable para UCI Online Retail y generador sintético separado con hash y metadatos. & \texttt{datos\_ventas.py}, \texttt{datos/uci/}, \texttt{datos/demo/} & \texttt{datos/uci/ fuente.json}, \texttt{PROYECTO/DATOS.md} & Implementado & En el anteproyecto era diseño futuro; se implementó completo con selección de 24 productos sin fuga. \\
+    Diseñar ETL trazable para ventas minoristas abiertas y separar datos simulados. & Pipeline ejecutable para UCI Online Retail y generador sintético separado con hash y metadatos. & \path{datos_ventas.py}, \path{datos/uci/}, \path{datos/demo/} & \path{datos/uci/fuente.json}, \path{PROYECTO/DATOS.md} & Implementado & En el anteproyecto era diseño futuro; se implementó completo con selección de 24 productos sin fuga. \\
     \midrule
-    Comparar \texttt{MLPRegressor} contra baselines en horizonte de 7 días sin fuga temporal. & Entrenamiento, selección por validación y evaluación en test diario y semanal no solapado. & \texttt{pronostico.py}, \texttt{ejecutar\_avance.py} & \texttt{resultados/uci/}, \texttt{resultados/demo/}, \texttt{tests/ test\_pronostico.py} & Implementado & Se agregó evaluación semanal no solapada y transformación \texttt{log1p} para estabilizar la asimetría de ventas. \\
+    Comparar \path{MLPRegressor} contra baselines en horizonte de 7 días sin fuga temporal. & Entrenamiento, selección por validación y evaluación en test diario y semanal no solapado. & \path{pronostico.py}, \path{ejecutar_avance.py} & \path{resultados/uci/}, \path{resultados/demo/}, \path{tests/test_pronostico.py} & Implementado & Se agregó evaluación semanal no solapada y transformación \path{log1p} para estabilizar la asimetría de ventas. \\
     \midrule
-    Conectar pronóstico con sugerencia de reposición parametrizable. & Cálculo de cantidad sugerida por producto considerando stock, tránsito, plazo y cobertura. & \texttt{pronostico.py} (\texttt{replenishment}), \texttt{panel.py} & \texttt{resultados/*/ pronostico.csv}, \texttt{test\_pronostico.py} & Implementado & Se explicitó el supuesto de tasa diaria constante para horizontes distintos de 7 días. \\
+    Conectar pronóstico con sugerencia de reposición parametrizable. & Cálculo de cantidad sugerida por producto considerando stock, tránsito, plazo y cobertura. & \path{pronostico.py} (\path{replenishment}), \path{panel.py} & \path{resultados/*/pronostico.csv}, \path{test_pronostico.py} & Implementado & Se explicitó el supuesto de tasa diaria constante para horizontes distintos de 7 días. \\
     \midrule
-    Validar el sistema con historial y operación real de una botillería asociada. & Validar con datos de comercio real local y retroalimentación de un negocio. & Importador CSV privado (\texttt{panel.py}) & \texttt{PROYECTO/DATOS.md}, \texttt{AVANCE\_ACTUAL.md} & Propuesto como trabajo futuro & No se contó con convenio ni acceso a datos reales de una botillería; no se simulan resultados comerciales reales. \\
+    Validar el sistema con historial y operación real de una botillería asociada. & Validar con datos de comercio real local y retroalimentación de un negocio. & Importador CSV privado (\path{panel.py}) & \path{PROYECTO/DATOS.md}, \path{AVANCE_ACTUAL.md} & Propuesto como trabajo futuro & No se contó con convenio ni acceso a datos reales de una botillería; no se simulan resultados comerciales reales. \\
     \midrule
-    Consolidar fundamentos de MLP propio, ETL, comparación e integración (E1--E4). & Mantener evidencia reproducible de E1--E4 en el mismo repositorio y entorno \texttt{.venv}. & \texttt{PARTE 2/src/}, \texttt{PARTE 2/notebooks/} & \texttt{PARTE 2/resultados/}, \texttt{PARTE 2/tests/} (7/7 OK) & Implementado & Se conserva la trazabilidad de la Primera Prueba como base metodológica del proyecto final. \\
+    Consolidar fundamentos de MLP propio, ETL, comparación e integración (E1--E4). & Mantener evidencia reproducible de E1--E4 en el mismo repositorio y entorno \path{.venv}. & \path{PARTE 2/src/}, \path{PARTE 2/notebooks/} & \path{PARTE 2/resultados/}, \path{PARTE 2/tests/} (7/7 OK) & Implementado & Se conserva la trazabilidad de la Primera Prueba como base metodológica del proyecto final. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -194,7 +207,7 @@ Respecto del anteproyecto inicial, donde el entrenamiento de regresión y la eva
 \section{Marco Conceptual y Fundamento Matemático}
 
 \subsection{Formulación del problema de pronóstico temporal}
-Para cada producto $i$ y fecha de origen $t$, sea $q_{i,s} \ge 0$ la cantidad de unidades vendidas el día $s$. El objetivo supervisado de regresión a horizonte $H = 7$ días corresponde a la demanda acumulada estrictamente futura:
+Para cada producto $i$ y fecha de origen $t$, sea $q_{i,s} \ge 0$ la cantidad de unidades vendidas el día $s$. El objetivo supervisado de regresión a horizonte $H = 7$ días corresponde a las ventas registradas acumuladas estrictamente futura:
 \begin{equation}
   y_{i,t} = \sum_{k=1}^{7} q_{i,t+k}.
   \label{eq:target}
@@ -210,10 +223,12 @@ Las características numéricas en el origen $t$ utilizan únicamente informaci�
 \end{align}
 Para representar estacionalidad cíclica sin discontinuidades artificiales entre domingo/lunes o diciembre/enero, se incorporan cuatro características trigonométricas para el día de la semana $d(t) \in \{0,\dots,6\}$ y el mes $m(t) \in \{1,\dots,12\}$:
 \begin{equation}
-  \text{dia\_sin}_t = \sin\!\left(\frac{2\pi\,d(t)}{7}\right),\quad
-  \text{dia\_cos}_t = \cos\!\left(\frac{2\pi\,d(t)}{7}\right),\quad
-  \text{mes\_sin}_t = \sin\!\left(\frac{2\pi\,(m(t)-1)}{12}\right),\quad
-  \text{mes\_cos}_t = \cos\!\left(\frac{2\pi\,(m(t)-1)}{12}\right).
+\begin{aligned}
+  \text{dia\_sin}_t &= \sin\!\left(\frac{2\pi\,d(t)}{7}\right), &
+  \text{dia\_cos}_t &= \cos\!\left(\frac{2\pi\,d(t)}{7}\right),\\
+  \text{mes\_sin}_t &= \sin\!\left(\frac{2\pi\,(m(t)-1)}{12}\right), &
+  \text{mes\_cos}_t &= \cos\!\left(\frac{2\pi\,(m(t)-1)}{12}\right).
+\end{aligned}
 \end{equation}
 La identidad del producto (\texttt{codigo}) se codifica mediante \emph{one-hot encoding} ajustado exclusivamente en entrenamiento (\texttt{handle\_unknown='ignore'}). Las 8 variables numéricas se estandarizan mediante $z_{ij} = (x_{ij} - \mu_j)/\sigma_j$, donde $\mu_j$ y $\sigma_j$ se estiman únicamente en el conjunto de entrenamiento.
 
@@ -237,14 +252,20 @@ minimizando el error cuadrático medio regularizado en escala logarítmica:
 \end{equation}
 El entrenamiento se ejecuta época a época con \texttt{partial\_fit} (máximo 180 épocas, paciencia de 25 épocas sin mejora $> 10^{-5}$ en MAE de validación en unidades originales), conservando una copia profunda del estado con menor MAE de validación.
 
+\paragraph{Dimensiones y gradientes del modelo de regresión.}
+Con 24 productos UCI, las 8 variables numéricas y 24 indicadores producen 32 entradas: la red seleccionada tiene dimensiones $32$--$32$--$16$--$1$, con 1.601 pesos y sesgos. En la simulación son 38 entradas y 1.793 parámetros. Para un ejemplo, la salida lineal tiene derivada de pérdida $\partial \ell/\partial \hat y'=\hat y'-y'$; una capa oculta propaga $\delta^{(l)}=((W^{(l+1)})^T\delta^{(l+1)})\odot\mathbf{1}_{z^{(l)}>0}$. El gradiente de cada matriz combina $\delta$ con la activación de la capa previa, se promedia por lote y añade la penalización $L_2$. Adam utiliza medias móviles de gradiente y gradiente al cuadrado para actualizar parámetros. La implementación de este optimizador es la de scikit-learn; la integración, variables, particiones y selección temporal pertenecen al proyecto.
+
 \textbf{Vínculo con la red neuronal propia de la Primera Prueba:} En \texttt{PARTE 2/src/red\_desde\_cero.py} se derivó e implementó desde cero en Python estándar un MLP binario $d\text{--}h\text{--}1$ con activación oculta $\tanh(z)$, salida sigmoide estable $\sigma(z)$, pérdida de entropía cruzada binaria por logit $L(y,z)=\max(z,0)-yz+\ln(1+e^{-|z|})$, retropropagación exacta ($\delta^{(2)}=p-y$, $\delta^{(1)}_j=\delta^{(2)}w^{(2)}_j(1-a_j^2)$), actualización simultánea de pesos y verificación numérica por diferencias centrales $g_{\text{num}}(\theta_k) = [L(\theta_k+\varepsilon)-L(\theta_k-\varepsilon)]/(2\varepsilon)$ con $\varepsilon=10^{-5}$, logrando error absoluto máximo de $3{,}1\times 10^{-12}$. Esa base verificó la comprensión mecánica del aprendizaje por gradientes antes de emplear \texttt{MLPRegressor} para la tarea de regresión temporal.
 
 \subsection{Métricas de evaluación y regla de reposición}
 Para $n > 0$ pares observados y predichos $(y_k, \hat{y}_k)$ en unidades de producto (con $\hat{y}_k \ge 0$), la función \texttt{metrics} en \texttt{pronostico.py} calcula:
 \begin{equation}
-  \text{MAE} = \frac{1}{n}\sum_{k=1}^{n}|y_k - \hat{y}_k|, \qquad
-  \text{RMSE} = \sqrt{\frac{1}{n}\sum_{k=1}^{n}(y_k - \hat{y}_k)^2}, \qquad
-  \text{WAPE} = \frac{\sum_{k=1}^{n}|y_k - \hat{y}_k|}{\sum_{k=1}^{n} y_k}\quad \left(\sum y_k > 0\right).
+\begin{aligned}
+ \operatorname{MAE} &= \frac{1}{n}\sum_{k=1}^{n}|y_k-\hat y_k|, &
+ \operatorname{RMSE} &= \sqrt{\frac{1}{n}\sum_{k=1}^{n}(y_k-\hat y_k)^2},\\
+ \operatorname{WAPE} &= \frac{\sum_{k=1}^{n}|y_k-\hat y_k|}{\sum_{k=1}^{n}y_k}, &
+ &\quad \sum_{k=1}^{n} y_k>0.
+\end{aligned}
 \end{equation}
 MAE y RMSE conservan la unidad física (unidades vendidas en 7 días); RMSE penaliza en mayor medida los errores extremos. WAPE es adimensional y permite comparar precisión relativa entre conjuntos con volúmenes muy distintos (UCI frente a la simulación); si $\sum y_k = 0$, la función retorna \texttt{None} evitando división por cero.
 
@@ -273,11 +294,11 @@ El proyecto mantiene estrictamente separadas sus fuentes de datos para impedir c
     \toprule
     \textbf{Fuente} & \textbf{Autoría / Licencia} & \textbf{Volumen} & \textbf{Uso en el proyecto} & \textbf{Restricción / Privacidad} \\
     \midrule
-    UCI Online Retail (DOI: \texttt{10.24432/C5BW33}) & Daqing Chen (2015), CC BY 4.0 & 541.909 brutas $\to$ 8.952 diarias (24 SKU, 373 días) & Evaluación empírica de regresión temporal y baselines. & Comercio británico (otro dominio); no se lee \texttt{CustomerID}; sin dato de quiebre de stock. \\
+    UCI Online Retail (DOI: \nolinkurl{10.24432/C5BW33}) & Daqing Chen (2015), CC BY 4.0 & 541.909 brutas $\to$ 8.952 diarias (24 SKU, 373 días) & Evaluación empírica de regresión temporal y baselines. & Comercio británico (otro dominio); no se lee \texttt{CustomerID}; sin dato de quiebre de stock. \\
     \midrule
     Simulación botillería (\texttt{demo\_daily}) & Propia (\texttt{seed=2026}) & 10.950 diarias (30 SKU, 365 días) & Prueba funcional de extremo a extremo de inventario, panel y pronóstico. & Sintético (Poisson con patrón semanal y tendencia); no acredita demanda comercial real. \\
     \midrule
-    UCI Banknote (DOI: \texttt{10.24432/C55P57}) & Volker Lohweg (2012), CC BY 4.0 & 1.372 filas, 4 variables, 2 clases & Base metodológica de la Primera Prueba (E1--E4). & Etiquetas 0/1 sin semántica verificable; 24 duplicados agrupados por partición. \\
+    UCI Banknote (DOI: \nolinkurl{10.24432/C55P57}) & Volker Lohweg (2012), CC BY 4.0 & 1.372 filas, 4 variables, 2 clases & Base metodológica de la Primera Prueba (E1--E4). & Etiquetas 0/1 sin semántica verificable; 24 duplicados agrupados por partición. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -285,7 +306,7 @@ El proyecto mantiene estrictamente separadas sus fuentes de datos para impedir c
 \subsection{Pipeline ETL, controles de calidad y política de ceros}
 Se adoptó una arquitectura \textbf{ETL (Extraer $\to$ Transformar $\to$ Cargar)} en lugar de ELT porque los datos de origen llegan como archivos locales (Excel bruto de UCI o CSV aportado por el usuario) que requieren validación estricta de esquema, filtrado de anomalías y agregación diaria antes de persistir tablas limpias para modelado y consulta en SQLite. En una arquitectura ELT, las transacciones crudas se cargarían primero en un almacén de datos (como BigQuery o Azure SQL) para transformarse mediante SQL en destino, lo que agrega infraestructura innecesaria para el volumen local de este proyecto.
 
-En \texttt{datos\_ventas.py} (\texttt{prepare\_uci}), el ETL sobre el Excel original (\texttt{SHA-256: 43465a06...424676d}) ejecuta y registra en \texttt{datos/uci/fuente.json} las siguientes reglas:
+En \texttt{datos\_ventas.py} (\texttt{prepare\_uci}), el ETL sobre el Excel original (huella completa en \path{datos/uci/fuente.json}) ejecuta y registra en \texttt{datos/uci/fuente.json} las siguientes reglas:
 \begin{enumerate}
   \item \textbf{Exclusión documentada (58.259 filas):} se descartan facturas canceladas (\texttt{InvoiceNo} iniciada en \texttt{C}), cantidades o precios unitarios $\le 0$, fechas nulas, códigos de producto fuera del patrón \texttt{\^{}\textbackslash d\{5\}[A-Za-z]?\$} y transacciones fuera de \texttt{United Kingdom}. No se carga la columna \texttt{CustomerID}.
   \item \textbf{Duplicados exactos (5.133 filas removidas):} contabilizados explícitamente antes de la agregación diaria.
@@ -299,14 +320,22 @@ Para datos propios importados desde el panel web, \texttt{validate\_daily} exige
 \subsection{Hallazgos del EDA y decisiones derivadas}
 El análisis exploratorio tanto de la serie comercial UCI como del conjunto Banknote (E2) guió directamente las decisiones de modelado:
 \begin{itemize}
-  \item \textbf{Alta dispersión y picos en ventas minoristas:} las ventas semanales de los 24 productos UCI presentan escalas heterogéneas y fuertes picos estacionales hacia fin de año (Q4), lo que se refleja en que RMSE duplica casi al MAE en prueba (por ejemplo, 530,62 frente a 292,01 en \emph{Promedio 28 días}). Esta asimetría motivó la transformación $\ln(1+y)$ del objetivo y el uso de WAPE como métrica relativa complementaria.
-  \item \textbf{Estacionalidad semanal marcada:} tanto el comercio minorista como la simulación de botillería (factor $1{,}8\times$ de viernes a domingo frente a $0{,}85\times$ de lunes a jueves) muestran ciclos de 7 días, justificando la inclusión de \texttt{suma7}, \texttt{semana\_anterior} y la codificación trigonométrica del día de la semana.
+  \item \textbf{Alta dispersión y picos en ventas minoristas:} las ventas semanales de los 24 productos UCI presentan escalas heterogéneas y fuertes picos estacionales hacia fin de año (Q4), el EDA de entrenamiento permite describir esa dispersión antes de examinar prueba. La transformación $\ln(1+y)$ es coherente con esa asimetría. Los errores de prueba se reportan posteriormente como resultados, no se usan para elegir transformaciones.
+  \item \textbf{Calendarios y distribución distintos por dominio:} en UCI, hasta el último origen de entrenamiento, el 36,01\% de registros son cero, la mediana es 14 unidades y la media 59,23; el percentil 95 es 224 y el máximo 4.314. Los sábados no tienen ventas positivas registradas en este agregado; eso no demuestra cierre ni demanda nula. La simulación sí impone un factor $1{,}8\times$ de viernes a domingo y $0{,}85\times$ el resto. Se conservan picos válidos y se usan variables de calendario sin transferir el patrón artificial a UCI.
   \item \textbf{Integridad de particiones en E2 (Banknote):} el EDA de la Primera Prueba detectó 24 registros duplicados (1.348 grupos únicos en 1.372 filas) y una correlación lineal de $-0{,}787$ entre asimetría y curtosis. La política de agrupar duplicados en una única partición impidió la fuga por copias idénticas entre entrenamiento y prueba.
 \end{itemize}
 
 % ============================================================================
 % SECCIÓN 5: ARQUITECTURA REAL, IMPLEMENTACIÓN Y JUSTIFICACIÓN TECNOLÓGICA
 % ============================================================================
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../../PROYECTO/figuras_resultados/uci_eda_train.png}
+  \caption{EDA de UCI restringido al historial hasta el último origen de entrenamiento. Ejes: conteo de registros frente a logaritmo de unidades diarias (izquierda) y media por producto y día de semana (derecha). Reproducción: \texttt{python -m proyecto\_botilleria.eda} desde \texttt{PROYECTO/}. Estadísticas y hash en \texttt{PROYECTO/resultados/uci/eda.json}.}
+  \label{fig:eda_train}
+\end{figure}
+Los ceros requieren interpretar ventas observadas, no demanda potencial. La cola derecha y la diferencia entre productos respaldan describir la distribución y mantener una referencia reciente. El patrón del comercio británico no debe confundirse con el factor viernes--domingo impuesto en la simulación. La serie histórica con cortes está disponible en \path{PROYECTO/figuras_resultados/uci_serie_particiones.png}; esa figura es descriptiva y no se utiliza para volver a ajustar el modelo tras observar prueba.
+
 \section{Arquitectura Real, Implementación y Justificación Tecnológica}
 
 \subsection{Diagrama de arquitectura concordante con el código}
@@ -316,9 +345,9 @@ La Figura~\ref{fig:arquitectura} representa los módulos reales implementados en
   \centering
   \begin{tikzpicture}[
     node distance=0.85cm and 0.95cm,
-    box/.style={rectangle, rounded corners=3pt, draw=primary, fill=softbg, text width=3.1cm, align=center, minimum height=1.05cm, font=\small},
-    store/.style={cylinder, shape border rotate=90, aspect=0.22, draw=secondary, fill=secondary!10, text width=2.5cm, align=center, minimum height=1.15cm, font=\small},
-    ui/.style={rectangle, rounded corners=3pt, draw=accent, fill=accent!10, text width=3.2cm, align=center, minimum height=1.05cm, font=\small},
+    box/.style={rectangle, rounded corners=3pt, draw=primary, fill=softbg, text width=3.1cm, align=center, minimum height=1.05cm, font=\footnotesize},
+    store/.style={cylinder, shape border rotate=90, aspect=0.22, draw=secondary, fill=secondary!10, text width=2.5cm, align=center, minimum height=1.15cm, font=\footnotesize},
+    ui/.style={rectangle, rounded corners=3pt, draw=accent, fill=accent!10, text width=3.2cm, align=center, minimum height=1.05cm, font=\footnotesize},
     arr/.style={-{Stealth[length=2.4mm]}, thick, color=primary}
   ]
     \node[box] (src) {\textbf{Fuentes de datos}\\UCI Excel / CSV\\Simulador (\texttt{demo\_daily})\\CSV negocio};
@@ -329,15 +358,14 @@ La Figura~\ref{fig:arquitectura} representa los módulos reales implementados en
     \node[store, left=of train] (art) {\textbf{Artefactos}\\\texttt{modelo.joblib}\\\texttt{metricas.json}\\\texttt{pronostico.csv}};
     \node[store, left=of art] (db) {\textbf{Base operativa}\\SQLite (\texttt{app.py})\\\texttt{productos}, \texttt{movimientos}};
 
-    \node[ui, below=1.0cm of art] (panel) {\textbf{Panel web local (\texttt{panel.py})}\\\texttt{http://127.0.0.1:8765} (CSRF)\\Inventario, importación, métricas y \texttt{replenishment()}};
+    \node[ui, below=1.0cm of art] (panel) {\textbf{Panel web local (\texttt{panel.py})}\\{\scriptsize\texttt{http://127.0.0.1:8765}} (CSRF)\\Inventario, importación, métricas y \texttt{replenishment()}};
 
     \draw[arr] (src) -- (etl);
     \draw[arr] (etl) -- (feat);
     \draw[arr] (feat) -- (train);
     \draw[arr] (train) -- (art);
     \draw[arr] (art) -- (panel);
-    \draw[arr] (db) |- (panel);
-    \draw[arr] (panel.west) -- ++(-0.5,0) |- node[pos=0.25, left, font=\scriptsize\color{muted}] {CRUD / CSV} (db.west);
+    \draw[{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}, thick, color=primary] (db.south) |- node[pos=0.3, left, font=\scriptsize\color{muted}] {CRUD / CSV} (panel.west);
   \end{tikzpicture}
   \caption{Arquitectura implementada del sistema local de inventario y pronóstico semanal.}
   \label{fig:arquitectura}
@@ -345,7 +373,7 @@ La Figura~\ref{fig:arquitectura} representa los módulos reales implementados en
 
 \subsection{Responsabilidades de módulos y controles de ingeniería}
 \begin{itemize}
-  \item \textbf{\texttt{app.py} (persistencia y servidor):} inicializa el esquema SQLite con \texttt{PRAGMA foreign\_keys=ON}, restricciones \texttt{CHECK} sobre precios y existencias no negativas, y transacciones atómicas (\texttt{BEGIN IMMEDIATE}) en \texttt{movement()} que rechazan ventas superiores al stock disponible y cantidades fuera del rango $[1, 10000]$. Genera un token aleatorio de 32 bytes (\texttt{secrets.token\_urlsafe}) para protección CSRF y vincula el servidor exclusivamente a \texttt{127.0.0.1}.
+  \item \textbf{\texttt{app.py} (persistencia y servidor):} inicializa el esquema SQLite con \texttt{PRAGMA} \texttt{foreign\_keys=ON}, restricciones \texttt{CHECK} sobre precios y existencias no negativas, y transacciones atómicas (\texttt{BEGIN IMMEDIATE}) en \texttt{movement()} que rechazan ventas superiores al stock disponible y cantidades fuera del rango $[1, 10000]$. Genera un token aleatorio de 32 bytes (\texttt{secrets.token\_urlsafe}) para protección CSRF y vincula el servidor exclusivamente a \texttt{127.0.0.1}.
   \item \textbf{\texttt{datos\_ventas.py} (adquisición y ETL):} implementa \texttt{demo\_daily()} y \texttt{prepare\_uci()}, persistiendo los CSV agregados y metadatos de calidad (\texttt{fuente.json}) con huellas SHA-256.
   \item \textbf{\texttt{pronostico.py} (modelado y reposición):} centraliza validación diaria, generación causal de variables, partición temporal con aserciones explícitas, entrenamiento con parada temprana en validación, persistencia de \texttt{modelo.joblib}, generación de métricas diarias/semanales y cálculo de reposición.
   \item \textbf{\texttt{panel.py} (interfaz y vistas):} renderiza el panel HTML/SVG local sin dependencias web externas, escapando todas las salidas con \texttt{html.escape} y permitiendo registrar movimientos, crear productos, exportar inventario, importar ventas diarias y revisar métricas y sugerencias de compra.
@@ -412,7 +440,7 @@ Esto deja una brecha de 7 días de resguardo en cada frontera para que ninguna e
 \subsection{Batería de pruebas automatizadas}
 El repositorio incluye pruebas unitarias y de integración ejecutables desde línea de comandos:
 \begin{itemize}
-  \item \textbf{\texttt{PROYECTO/tests/test\_pronostico.py} (5 pruebas):} verifica que el horizonte sume exactamente los próximos 7 días, que alterar ventas futuras no cambie características pasadas, que ninguna etiqueta cruce las fronteras temporales, que se rechacen datos faltantes/duplicados/negativos y que \texttt{replenishment()} respete stock, pedidos pendientes y parámetros.
+  \item \textbf{\texttt{PROYECTO/tests/test\_pronostico.py} (7 pruebas):} verifica que el horizonte sume exactamente los próximos 7 días, que alterar ventas futuras no cambie características pasadas, que ninguna etiqueta cruce las fronteras temporales, que se rechacen códigos ausentes y datos faltantes/duplicados/negativos, que la serialización diaria sea canónica y que \texttt{replenishment()} respete stock, pedidos pendientes y parámetros.
   \item \textbf{\texttt{PROYECTO/tests/test\_inventario.py} y \texttt{test\_panel.py}:} validan ventas, compras, rechazo de stock insuficiente, creación de productos y validación de importación CSV.
   \item \textbf{\texttt{PROYECTO/tests/probar\_http.py}:} levanta el servidor en una base temporal, comprueba respuestas HTTP en \texttt{127.0.0.1}, exportación de 30 productos, decremento/incremento de stock, rechazo de cantidades negativas y bloqueo de peticiones con token CSRF inválido (\texttt{evidencias/prueba\_http.json}).
   \item \textbf{\texttt{PARTE 2/tests/} (7 pruebas):} verifican disjunción de particiones y grupos duplicados, ajuste del escalador solo en train, verificación numérica de todos los gradientes, estabilidad ante logits extremos ($\pm 1000$), métricas de referencia y descenso de pérdida en actualización simultánea.
@@ -424,7 +452,7 @@ El repositorio incluye pruebas unitarias y de integración ejecutables desde lí
 \section{Resultados Reales, Tablas y Figuras Trazables}
 
 \subsection{Desempeño en validación y prueba: UCI Online Retail y Simulación}
-El Cuadro~\ref{tab:resultados_proyecto} concentra los resultados observados en los archivos trazables \texttt{PROYECTO/resultados/uci/} y \texttt{PROYECTO/resultados/demo/}. La Figura~\ref{fig:comparacion_mae} muestra visualmente la evolución del MAE entre validación y prueba, así como la comparación de WAPE diario frente a orígenes semanales no solapados.
+El Cuadro~\ref{tab:resultados_proyecto} concentra los resultados observados en los archivos trazables \path{PROYECTO/resultados/uci/} y \path{PROYECTO/resultados/demo/}. La Figura~\ref{fig:comparacion_mae} muestra visualmente la evolución del MAE entre validación y prueba, así como el WAPE de prueba diario de UCI frente a la simulación.
 
 \begin{table}[!htbp]
   \centering
@@ -466,8 +494,8 @@ El Cuadro~\ref{tab:resultados_proyecto} concentra los resultados observados en l
         x tick label style={font=\scriptsize},
         y tick label style={font=\scriptsize},
         ylabel style={font=\footnotesize},
-        title={\small\bfseries UCI Online Retail: Validación vs.\ Test},
-        legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\scriptsize, draw=none},
+        title={\footnotesize\bfseries UCI: validación y test},
+        legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\scriptsize, column sep=5pt, draw=none},
         nodes near coords,
         nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=0},
         ymajorgrids=true,
@@ -495,8 +523,8 @@ El Cuadro~\ref{tab:resultados_proyecto} concentra los resultados observados en l
         x tick label style={font=\scriptsize},
         y tick label style={font=\scriptsize},
         ylabel style={font=\footnotesize},
-        title={\small\bfseries UCI vs.\ Simulación: WAPE en Test},
-        legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\scriptsize, draw=none},
+        title={\footnotesize\bfseries WAPE en test},
+        legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\scriptsize, column sep=5pt, draw=none},
         nodes near coords,
         nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=1},
         ymajorgrids=true,
@@ -519,9 +547,9 @@ Como respaldo metodológico del mismo repositorio (\texttt{PARTE 2/resultados/})
 
 \begin{table}[!htbp]
   \centering
-  \caption{Resultados trazables de la Primera Prueba (E1--E4) en \texttt{PARTE 2/resultados/resumen\_semillas.json}.}
+  \caption{Resultados de la Primera Prueba (E1--E4), conservados como antecedente metodológico.}
   \label{tab:resumen_parte2}
-  \small
+  \footnotesize
   \begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
     \toprule
     \textbf{Modelo / Referencia} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1 (media $\pm$ DE)} & \textbf{Entrenamiento (s)} \\
@@ -543,14 +571,15 @@ Como respaldo metodológico del mismo repositorio (\texttt{PARTE 2/resultados/})
 \subsection{Interpretación de errores y desempeño comparado}
 El resultado más instructivo del proyecto es que la complejidad algorítmica no garantiza superioridad fuera de muestra:
 \begin{enumerate}
-  \item \textbf{Cambio de régimen estacional en UCI:} el periodo de prueba (\texttt{2011-09-25} a \texttt{2011-12-08}) coincide con el trimestre de mayor demanda minorista en el Reino Unido (compras navideñas), mientras que el entrenamiento abarcó diciembre--julio y la validación julio--septiembre. Un MLP con un solo año de historial no ha observado previamente el ciclo completo de Q4, por lo que tiende a extrapolar con mayor varianza que el promedio móvil de 28 días, que se adapta localmente a la subida reciente de nivel.
+  \item \textbf{Hipótesis de cambio de nivel en UCI:} prueba abarca de \texttt{2011-09-25} a \texttt{2011-12-08}, con picos y cambios de nivel descriptivos. La historia disponible es corta y no incluye ciclos anuales repetidos. Es plausible que esa distribución dificulte la generalización del MLP, pero no se aisló un efecto causal de Navidad ni se midió varianza entre múltiples semillas. El resultado observado es la diferencia de error; su causa requiere experimentos adicionales.
   \item \textbf{Estructura del proceso generador en la simulación:} la serie sintética sigue un proceso Poisson suave con tendencia lineal y factor semanal multiplicativo. Con 365 días por producto, el promedio de 28 días captura el nivel local con menor varianza que un MLP de dos capas, ganando desde validación (MAE 5,15 vs.\ 6,18).
-  \item \textbf{Diferencia entre test diario y semanal:} en UCI, la brecha entre \texttt{MLP (32, 16)} y \emph{Promedio 28 días} cae de 29,52 unidades en evaluación diaria solapada a solo 2,37 unidades en orígenes semanales no solapados, lo que sugiere que los errores más altos de la red se concentraron en días específicos de picos abruptos.
+  \item \textbf{Diferencia entre test diario y semanal:} en UCI, la brecha entre \texttt{MLP (32, 16)} y \emph{Promedio 28 días} cae de 29,52 unidades en evaluación diaria solapada a solo 2,37 unidades en orígenes semanales no solapados, pero esos subconjuntos cambian las fechas evaluadas: la diferencia no demuestra por sí sola concentración de errores ni empate estadístico. No se calcularon intervalos ni prueba de significación.
   \item \textbf{Valor metodológico de no re-seleccionar en test:} conservar \texttt{MLP (32, 16)} como modelo seleccionado en UCI aunque en test lo supere el baseline evita el sesgo de selección post-hoc y permite diagnosticar qué variables faltan (feriados, promociones, precios y disponibilidad de stock).
 \end{enumerate}
 
+\clearpage
 \subsection{Riesgos, limitaciones y mitigaciones}
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{Matriz de riesgos técnicos, operativos y éticos con medidas de mitigación.}
   \label{tab:riesgos}
@@ -577,27 +606,23 @@ El proyecto logró construir un sistema ejecutable, probado y trazable de extrem
 \section{Reproducción, Aportes Individuales, Declaración de IA y Referencias}
 
 \subsection{Entorno y comandos exactos de reproducción}
-Las evidencias del repositorio (\texttt{evidencias/entorno\_jupyter.json} y \texttt{PARTE 2/evidencias/entorno.json}) registran ejecución en Windows 11 (x64, procesador AMD64), Python \texttt{3.14.4} en entorno virtual \texttt{.venv} aislado, con \texttt{numpy 2.3.5}, \texttt{pandas 2.3.3}, \texttt{scikit-learn 1.8.0}, \texttt{matplotlib 3.10.8}, \texttt{joblib 1.6.0}, \texttt{jupyter 1.1.1} e \texttt{ipykernel 7.4.0}.
+La evidencia actual está en \path{evidencias/verificacion_entorno_git.json}; los registros anteriores se conservan como antecedentes. El entorno verificado utiliza Windows (arquitectura x64; el modelo de CPU está registrado en la evidencia de entorno), Python \texttt{3.14.4} en entorno virtual \texttt{.venv} aislado, con \texttt{numpy 2.3.5}, \texttt{pandas 2.3.3}, \texttt{scikit-learn 1.8.0}, \texttt{matplotlib 3.10.8}, \texttt{joblib 1.6.0}, \texttt{jupyter 1.1.1} e \texttt{ipykernel 7.4.0}.
 
 Desde la raíz del repositorio clonado, el flujo completo se reproduce con los siguientes comandos (en Windows mediante \texttt{.\textbackslash.venv\textbackslash Scripts\textbackslash python.exe} o en Linux/macOS con \texttt{./.venv/bin/python}):
-\begin{lstlisting}[language=bash]
-# 1. Verificación de entorno y versión Git (guardar salida antes de entregar)
-python --version
-python -c "import sys; print(sys.executable)"
-python -m pip check
-git status
-git log --oneline -n 10
-
-# 2. Pruebas unitarias e integración (Proyecto y Parte 2)
-python -m unittest discover -s "PARTE 2/tests" -v
-python -m unittest discover -s PROYECTO/tests -v
-python PROYECTO/tests/probar_http.py
-
-# 3. Reproducción completa de experimentos, notebooks y aplicación local
-python PROYECTO/ejecutar_avance.py
-python ejecutar_notebooks.py
-python -m proyecto_botilleria.app --port 8765   # Ejecutar desde PROYECTO/
+\begin{lstlisting}
+# PowerShell, desde la raiz, con .venv activado
+python verificar_entrega_git.py
+Push-Location PROYECTO
+python -m unittest discover -s tests -v
+python tests/probar_http.py
+python ejecutar_avance.py
+python -m proyecto_botilleria.eda
+python -m proyecto_botilleria.app --port 8765
+# Detener el servidor con Ctrl+C y volver a la raiz
+Pop-Location
+git rev-parse proyecto-final-2026-12-14
 \end{lstlisting}
+El notebook del proyecto se abre en VS Code con el kernel \texttt{.venv (Python 3.14)} y se ejecuta desde cero. La verificación de entorno se guarda en texto y JSON en \texttt{evidencias/}. El estado de Git puede incluir salidas locales regeneradas; no se afirma que un código de retorno cero equivalga a un árbol limpio. La etiqueta de portada identifica la versión entregada. Para reconstruir este PDF, ejecutar Tectonic sobre \texttt{proyecto\_final.tex} desde \path{informes/fuente_editable/}, con salida en \path{informes/}.
 
 \subsection{Aportes individuales por módulo}
 El Cuadro~\ref{tab:aportes} registra la distribución de responsabilidades y revisión cruzada entre los integrantes del equipo.
@@ -625,6 +650,7 @@ De acuerdo con la sección 3.4 de la guía del Proyecto Final, se declara el uso
   \item \textbf{Verificación humana y control de autoría:} ambos integrantes revisaron y ejecutaron localmente el código en el entorno \texttt{.venv}, comprobaron las ecuaciones de retropropagación y diferencias finitas, auditaron las particiones temporales y métricas contra los archivos JSON generados, y validaron el funcionamiento del panel local y las pruebas automatizadas. Entre las correcciones verificadas manualmente destacan la separación estricta entre el dominio abierto UCI y la simulación funcional, la incorporación de aserciones de no solapamiento temporal en \texttt{split\_temporal}, el manejo explícito de denominadores cero en métricas y la sincronización de las cifras del informe con los archivos JSON de resultados.
   \item \textbf{Responsabilidad:} los autores asumen total responsabilidad por la veracidad de los datos, la ejecución reproducible del código y la defensa técnica individual del trabajo entregado.
 \end{itemize}
+Los aportes y la revisión humana descritos corresponden a la declaración recibida del equipo. Antes de entregar, ambos integrantes deben confirmar que reflejan lo efectivamente realizado. Esta revisión automática verifica archivos, código y resultados; no certifica autoría, ensayo ni comprensión individual.
 
 % ============================================================================
 % REFERENCIAS
@@ -638,16 +664,16 @@ Miranda Sandoval, M. (2026). \emph{Proyecto Final: Implementación, validación 
 Miranda Sandoval, M. (2026). \emph{Primera Prueba: Red neuronal desde cero, ingeniería de datos y anteproyecto}. INFB6052 -- Herramientas para Ciencia de Datos, Universidad Tecnológica Metropolitana (UTEM).
 
 \bibitem{uci_retail}
-Chen, D. (2015). \emph{Online Retail} [Conjunto de datos]. UCI Machine Learning Repository. DOI: \texttt{10.24432/C5BW33}. Licencia CC BY 4.0. \url{https://archive.ics.uci.edu/dataset/352/online+retail}.
+Chen, D. (2015). \emph{Online Retail} [Conjunto de datos]. UCI Machine Learning Repository. DOI: \nolinkurl{10.24432/C5BW33}. Licencia CC BY 4.0. \url{https://archive.ics.uci.edu/dataset/352/online+retail}.
 
 \bibitem{uci_banknote}
-Lohweg, V. (2012). \emph{Banknote Authentication} [Conjunto de datos]. UCI Machine Learning Repository. DOI: \texttt{10.24432/C55P57}. Licencia CC BY 4.0. \url{https://archive.ics.uci.edu/dataset/267/banknote+authentication}.
+Lohweg, V. (2012). \emph{Banknote Authentication} [Conjunto de datos]. UCI Machine Learning Repository. DOI: \nolinkurl{10.24432/C55P57}. Licencia CC BY 4.0. \url{https://archive.ics.uci.edu/dataset/267/banknote+authentication}.
 
 \bibitem{fpp3}
 Hyndman, R. J., y Athanasopoulos, G. (2021). \emph{Forecasting: Principles and Practice} (3.\textsuperscript{a} ed.), Capítulo 5. OTexts. \url{https://otexts.com/fpp3/toolbox.html}.
 
 \bibitem{sklearn_mlp}
-scikit-learn developers. \emph{MLPRegressor y MLPClassifier -- Documentación oficial} (v1.8.0). \url{https://scikit-learn.org/stable/modules/neural_network.html}.
+scikit-learn developers. \emph{MLPRegressor y MLPClassifier -- Documentación oficial} (v1.8.0). \url{https://scikit-learn.org/1.8/modules/neural_network.html}.
 
 \bibitem{python_sqlite}
 Python Software Foundation. \emph{Documentación de Python 3 y módulo sqlite3}. \url{https://docs.python.org/3/library/sqlite3.html}.
@@ -666,10 +692,11 @@ Microsoft Learn. \emph{Power BI overview y licenciamiento}. \url{https://learn.m
 % ============================================================================
 % ANEXO: LISTA DE VERIFICACIÓN DE EVIDENCIAS EN EL REPOSITORIO
 % ============================================================================
+\clearpage
 \appendix
 \section{Anexo: Mapa de Evidencias Verificables en el Repositorio}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{Ubicación de código, pruebas y evidencias trazables dentro de \texttt{Prueba1}.}
   \small
@@ -679,7 +706,7 @@ Microsoft Learn. \emph{Power BI overview y licenciamiento}. \url{https://learn.m
     \midrule
     \texttt{PROYECTO/proyecto\_botilleria/} & Módulos operativos: \texttt{app.py}, \texttt{datos\_ventas.py}, \texttt{pronostico.py}, \texttt{panel.py}. \\
     \texttt{PROYECTO/datos/uci/fuente.json} & Procedencia, DOI, licencia CC BY 4.0, SHA-256, exclusiones y política de ceros. \\
-    \texttt{PROYECTO/resultados/uci/} y \texttt{demo/} & Manifiestos de partición, validación, métricas diarias y semanales, curvas, \texttt{modelo.joblib} y \texttt{pronostico.csv}. \\
+    \path{PROYECTO/resultados/uci/} y \texttt{demo/} & Manifiestos de partición, validación, métricas diarias y semanales, curvas, \texttt{modelo.joblib} y \texttt{pronostico.csv}. \\
     \texttt{PROYECTO/tests/} & Pruebas unitarias de inventario, panel, pronóstico temporal y prueba HTTP automática. \\
     \texttt{PARTE 2/src/} y \texttt{PARTE 2/tests/} & MLP propio en Python estándar, ETL Banknote, comparación con scikit-learn, integración SQLite y 7 pruebas unitarias. \\
     \texttt{evidencias/} y \texttt{PROYECTO/evidencias/} & Registros JSON de entorno Jupyter, avance predictivo, prueba HTTP y reproducción completa. \\

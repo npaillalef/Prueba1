@@ -32,10 +32,12 @@ def save_json(path, value):
 
 
 def validate_daily(frame):
-    required = {'fecha', 'codigo', 'cantidad'}
-    if not required.issubset(frame.columns):
+    required = ['fecha', 'codigo', 'cantidad']
+    if not set(required).issubset(frame.columns):
         raise ValueError('CSV requerido: fecha,codigo,cantidad; una fila por producto y día')
-    data = frame[list(required)].copy()
+    data = frame[required].copy()
+    if data.empty or data.isna().any().any():
+        raise ValueError('Datos vacíos o valores ausentes')
     data['fecha'] = pd.to_datetime(data.fecha, errors='raise').dt.normalize()
     data['codigo'] = data.codigo.astype(str).str.strip()
     data['cantidad'] = pd.to_numeric(data.cantidad, errors='raise')
@@ -156,7 +158,7 @@ def train_forecast(daily, output_dir, dataset_name, seed=2026):
                 'politica': 'Escala/one-hot/log-target ajustados en train. Selección por MAE de validación. Test reservado.',
                 'separacion': 'fin de etiquetas de train < inicio de validación; fin de validación < inicio test',
                 'particiones': {name:{'n':len(f),'desde':str(f.fecha.min().date()),'hasta':str(f.fecha.max().date()),'fin_etiqueta':str(f.fin_objetivo.max().date())} for name,f in [('train',train),('validacion',val),('test',test)]},
-                'sha256_diario': hashlib.sha256(daily.to_csv(index=False).encode()).hexdigest(), 'modelo_seleccionado': winner}
+                'sha256_diario': hashlib.sha256(daily.to_csv(index=False, lineterminator='\n').encode()).hexdigest(), 'modelo_seleccionado': winner}
     save_json(out/'validacion.json', validation)
     save_json(out/'metricas.json', evaluation)
     save_json(out/'metricas_semanales.json', weekly)

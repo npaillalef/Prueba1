@@ -44,6 +44,8 @@ py -3.14 -m venv .venv
 Push-Location PROYECTO
 ..\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ..\.venv\Scripts\python.exe tests/probar_http.py
+..\.venv\Scripts\python.exe -m proyecto_botilleria.eda
+..\.venv\Scripts\python.exe verificar_resultados.py
 Pop-Location
 
 # 3. Reproducir experimentos y abrir panel local
@@ -63,3 +65,8 @@ Se declara asistencia de **ChatGPT** y **Gemini** para estructuración modular d
 ## 8. Proyecto en Jupyter y antecedentes
 Abre [Proyecto_Botilleria.ipynb](PROYECTO/notebooks/Proyecto_Botilleria.ipynb) en VS Code y selecciona el kernel **.venv (Python 3.14)**. Para registrar el kernel y preparar el entorno común usa `INSTALAR_JUPYTER.bat` desde la raíz.
 El índice [00_COMENZAR.ipynb](00_COMENZAR.ipynb) conserva el acceso a los ejercicios E1-E4 como antecedentes. La entrega final se centra en el proyecto y en los documentos de las carpetas `informes/` y `presentaciones/` de la raíz.
+
+## 9. Versión evaluada y cierre
+La versión evaluada se identifica con la etiqueta Git `proyecto-final-2026-12-14`. Las cifras del informe se contrastan con `PROYECTO/resultados/`; el EDA reproducible del proyecto está en `PROYECTO/resultados/uci/eda.json` y `PROYECTO/figuras_resultados/`.
+`verificar_entrega_git.py` guarda texto y JSON de entorno, dependencias y Git, informa fallos con código de salida y registra el intérprete `.venv`. En GitHub Actions también se ejecuta esta verificación.
+El guion actualizado es `GUION_DEFENSA_FINAL.md`; el DOCX se conserva como borrador recibido. Ambos deben confirmar sus aportes y revisión humana, ensayar 7 min de exposición + 3 min de demo + 5 min de preguntas, y enviar personalmente los enlaces al docente. Ninguna prueba automática acredita el ensayo ni el envío del correo.

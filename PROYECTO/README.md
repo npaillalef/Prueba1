@@ -16,3 +16,8 @@ La simulación no se utiliza como evidencia de desempeño real. Falta la validac
 ## Pruebas
 Desde esta carpeta: `../.venv/Scripts/python.exe -m unittest discover -s tests -v` y `../.venv/Scripts/python.exe tests/probar_http.py`.
 Los informes y presentaciones previos describen el anteproyecto inicial. El notebook y AVANCE_ACTUAL.md registran el avance posterior.
+
+## Entrega final revisada
+El informe final y su fuente están en [informes/](../informes/), y la presentación PDF/PowerPoint está en [presentaciones/](../presentaciones/) de la raíz. El guion actualizado es [GUION_DEFENSA_FINAL.md](../GUION_DEFENSA_FINAL.md); los documentos del anteproyecto se conservan como antecedentes.
+El notebook final incorpora EDA del proyecto y se ejecutó con el kernel `.venv (Python 3.14)`. Desde esta carpeta, `../.venv/Scripts/python.exe verificar_resultados.py` comprueba etiquetas, métricas y modelos persistidos sin reentrenar. El EDA se reproduce con `../.venv/Scripts/python.exe -m proyecto_botilleria.eda`.
+La simulación conserva el corte fijo del 7 de diciembre de 2026 para repetir el experimento; sus fechas de pronóstico deben mostrarse explícitamente y no se presentan como ventas actuales de un negocio.

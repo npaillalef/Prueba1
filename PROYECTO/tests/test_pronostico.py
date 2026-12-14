@@ -32,6 +32,20 @@ class ForecastTests(unittest.TestCase):
         for bad in [self.daily.drop(index=50),pd.concat([self.daily,self.daily.iloc[:1]]),self.daily.assign(cantidad=-1)]:
             with self.assertRaises(ValueError):make_features(bad)
 
+    def test_missing_product_codes_are_rejected_before_string_conversion(self):
+        for missing in [None, np.nan, pd.NA, '', '   ']:
+            with self.subTest(missing=repr(missing)):
+                bad = self.daily.astype({'codigo': object})
+                bad.at[0, 'codigo'] = missing
+                with self.assertRaises(ValueError):
+                    validate_daily(bad)
+
+    def test_daily_serialization_is_canonical(self):
+        original = validate_daily(self.daily)
+        reordered = validate_daily(self.daily[['cantidad', 'codigo', 'fecha']].iloc[::-1])
+        self.assertEqual(original.columns.tolist(), ['fecha', 'codigo', 'cantidad'])
+        self.assertEqual(original.to_csv(index=False), reordered.to_csv(index=False))
+
     def test_replenishment_respects_stock_pending_and_parameters(self):
         self.assertEqual(replenishment(10,21,safety=5,pending=2),14)
         self.assertEqual(replenishment(100,21),0)
