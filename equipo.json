@@ -1,10 +1,24 @@
 {
   "integrantes": [
-    "Nicolas Paillalef",
-    "Matias Marquez"
+    "Nicolás Paillalef",
+    "Matías Márquez"
   ],
   "carrera_&_seccion": "Ingeniería Civil en Ciencia de Datos, Sección 491",
-  "asignatura": "Herramientas de Ciencias de Datos",
+  "asignatura": "INFB6052 - Herramientas para Ciencia de Datos",
   "repositorio": "https://github.com/npaillalef/Prueba1",
-  "seccion": "491"
+  "seccion": "491",
+  "universidad": "Universidad Tecnológica Metropolitana (UTEM)",
+  "carrera": "Ingeniería Civil en Ciencia de Datos",
+  "docente": "Dr. Ing. Michael Miranda Sandoval",
+  "aportes_individuales": [
+    {
+      "nombre": "Nicolás Paillalef",
+      "aportes": "Desarrollo de código (ETL, modelado temporal, aplicación SQLite/panel web, red propia y scripts E1-E4) y análisis técnico y experimental."
+    },
+    {
+      "nombre": "Matías Márquez",
+      "aportes": "Análisis de resultados y limitaciones, redacción y maquetación de informes técnicos, diseño de la presentación final y revisión integral de calidad."
+    }
+  ],
+  "carrera_seccion": "Ingeniería Civil en Ciencia de Datos, Sección 491"
 }

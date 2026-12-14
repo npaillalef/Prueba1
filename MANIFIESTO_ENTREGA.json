@@ -9,7 +9,7 @@
     "E3": "ejecutado",
     "E4": "ejecutado y verificado en Jupyter",
     "proyecto": "inventario, importación, regresión temporal, evaluación y reposición implementados; validación comercial pendiente",
-    "informes_latex": "PDF y fuentes de la propuesta inicial conservados; avance actual documentado en notebooks",
+    "informes_latex": "Informe final PDF con fuente LaTeX, presentación PDF y PowerPoint, guiones y arquitectura actual incorporados; antecedentes iniciales conservados.",
     "python": "3.14",
     "kernel": ".venv",
     "seccion": "491"
@@ -52,9 +52,24 @@
       "sha256": "9b097aa5e490f3624284f2cb01ed6300b9c1f0492ddc82d38c2d054db27d4716"
     },
     {
+      "path": "GUION_DEFENSA_FINAL.md",
+      "bytes": 10186,
+      "sha256": "b6b9732c8575737cbd1c6a6fb3b8ea632e6690a25c78f32663c151ca9f890ab1"
+    },
+    {
       "path": "INSTALAR_JUPYTER.bat",
       "bytes": 66,
       "sha256": "8ecef884dbef64e5ed4f02399d0de888170683407f2672c231ab00d9e383b2f2"
+    },
+    {
+      "path": "LICENSE-DATOS.md",
+      "bytes": 1525,
+      "sha256": "6d03c0eda95b6bffea9281d1b4513c7c3c3f81cb56ebe4a0fec2717eeb2419b7"
+    },
+    {
+      "path": "LISTA_COMPROBACION_GUIA.md",
+      "bytes": 3530,
+      "sha256": "f5a7ff2095d20e400ebd0dedf6f8329563112aceb2eee3e826cbbdc857c3860b"
     },
     {
       "path": "PARTE 2/ANTES_DE_ENTREGAR.md",
@@ -603,8 +618,8 @@
     },
     {
       "path": "PROYECTO/ARQUITECTURA.md",
-      "bytes": 713,
-      "sha256": "3a812d429396a9ca683d8ee466ce79241d4ad6226b58f94604d2341b79472ddf"
+      "bytes": 1924,
+      "sha256": "31e2fb521e82a8a7e1818f0085c3220f622a9064b59cb37de584fb2126c2c1bc"
     },
     {
       "path": "PROYECTO/AVANCE_ACTUAL.md",
@@ -943,8 +958,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3421,
-      "sha256": "008aa0d0fc5a6ea37e0afb70438805f9ec490e70c742e9202dcd2fcd9c729a62"
+      "bytes": 5313,
+      "sha256": "38384b01ab347cba8414b956e734302d4a7e72abf42605f687aa8de777a972e0"
     },
     {
       "path": "REPRODUCIR_JUPYTER.bat",
@@ -973,8 +988,8 @@
     },
     {
       "path": "equipo.json",
-      "bytes": 241,
-      "sha256": "c34dfef6933ccddcb7f47bfd1ec34234e30dd716ca962d4eda69e5086464b592"
+      "bytes": 1011,
+      "sha256": "a2686e498b0025b09aff47e55935a05397200fd0f8b2947bfcb7028b50c13c3d"
     },
     {
       "path": "evidencias/entorno_jupyter.json",
@@ -1022,6 +1037,16 @@
       "sha256": "46fa1f6d293e6d059496c17d9698c88eb97a4bec7e01373f98d58e4c7eee5af5"
     },
     {
+      "path": "informes/fuente_editable/proyecto_final.tex",
+      "bytes": 57754,
+      "sha256": "aa3bb5da4096b6ed64e7715176cdcbcdca40ea982f78e34f68e1c3388e8001dc"
+    },
+    {
+      "path": "informes/proyecto_final.pdf",
+      "bytes": 304666,
+      "sha256": "567779b0fa0db9239cfe763a162e605d8a5be0cb32b64af2ba6e1bb81eb683e5"
+    },
+    {
       "path": "instalar.py",
       "bytes": 1133,
       "sha256": "08a89708aa7e5d81b097ac88018be9ae5ac12fb9ae43e4756482f040e242ebe7"
@@ -1032,6 +1057,26 @@
       "sha256": "3987412bcc05daa55c2bdbccd0a73157e0e1e2dc6fb601983108b22eb49b14f4"
     },
     {
+      "path": "presentaciones/fuente_editable/proyecto_final.pptx",
+      "bytes": 5564682,
+      "sha256": "bdd90c98177169dc54aa0f34a3eaa22703a80f45ad5f632061b627fe53479ef7"
+    },
+    {
+      "path": "presentaciones/guion_exposicion_matias_nicolas.docx",
+      "bytes": 46087,
+      "sha256": "4edd6e9bc7f94e875daa6a210186faba57998dc7846a01efdc21183c0430574a"
+    },
+    {
+      "path": "presentaciones/presentacion_interactiva_completa.html",
+      "bytes": 73155,
+      "sha256": "59ee500c51428fd28f937294feb4cee830463e24f266697b31360318a55748a6"
+    },
+    {
+      "path": "presentaciones/proyecto_final.pdf",
+      "bytes": 809717,
+      "sha256": "31680e7f4fb5b4e572c127c92f2276ba80bfa8fae936d267fa8c1aee9f70394f"
+    },
+    {
       "path": "reproducir_todo.py",
       "bytes": 80,
       "sha256": "86ab3271dff1cdd2233dc4f1ae999ee4b2f29d2b83433205886c8e0ab427d27d"
@@ -1040,7 +1085,18 @@
       "path": "requirements.txt",
       "bytes": 2269,
       "sha256": "e2ea5f89aef3cbde664de0fd2a4b9d1a586a13751c81e8dfdcdad5b60f16fa74"
+    },
+    {
+      "path": "verificar_entrega_git.py",
+      "bytes": 1336,
+      "sha256": "4261f9fc109b7741f797c0f959c0940ec7498e4b00476e559e45b07eb8fca4a2"
     }
   ],
-  "scope": "Archivos versionados en Git. Los hashes y tamaños corresponden al contenido de los blobs: Git normaliza texto según .gitattributes. Excluye vistas HTML locales, entornos y datos privados."
+  "scope": "Archivos versionados en Git. Los hashes y tamaños corresponden al contenido de los blobs: Git normaliza texto según .gitattributes. Excluye vistas HTML locales, entornos y datos privados.",
+  "actualizado_utc": "2026-12-14T21:58:11.600868+00:00",
+  "paquete_proyecto_final": {
+    "archivo": "entrega_completa_proyecto_final_infb6052 (1).zip",
+    "sha256": "95933fc1db2c09ea770da56799e4d6c3c23cd10e55bca041fc5c4c66dd456232",
+    "archivos": 13
+  }
 }

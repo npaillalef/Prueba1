@@ -1,40 +1,65 @@
-# INFB6052 · Presentación en Jupyter y proyecto de botillería
+# INFB6052 · Proyecto Final: Gestión de Inventario y Pronóstico Semanal de Ventas
 
-**Empieza por [00_COMENZAR.ipynb](00_COMENZAR.ipynb). Python 3.14 de 64 bits; un único entorno `.venv` en la raíz.**
+**Universidad Tecnológica Metropolitana (UTEM)** · Carrera: **Ingeniería Civil en Ciencia de Datos** · Sección **491**  
+**Docente:** Dr. Ing. Michael Miranda Sandoval  
+**Integrantes:** Nicolás Paillalef (código y análisis) · Matías Márquez (análisis, informes, presentación y revisión)  
+**Repositorio:** https://github.com/npaillalef/Prueba1
 
-## Preparar VS Code
-1. Ejecuta `INSTALAR_JUPYTER.bat` una vez. Alternativa: `py -3.14 instalar.py`.
-2. Abre esta carpeta completa en VS Code. Extensiones: Python y Jupyter.
-3. Abre el notebook inicial y elige **.venv (Python 3.14)**. Si no aparece, selecciona el intérprete `.venv/Scripts/python.exe` desde el selector de kernels.
-4. Usa Restart Kernel / Run All. Cada notebook funciona de forma independiente; los resultados ya están guardados.
+---
 
-| Notebook | Qué demuestra |
-|---|---|
-| [E1](PARTE%202/notebooks/E1_Red_desde_cero.ipynb) | Red propia, gradientes, XOR y entrenamiento |
-| [E2](PARTE%202/notebooks/E2_Datos_ETL.ipynb) | Calidad, ETL, particiones y gráficos |
-| [E3](PARTE%202/notebooks/E3_Comparacion.ipynb) | Comparación común con scikit-learn y tres semillas |
-| [E4](PARTE%202/notebooks/E4_Integracion.ipynb) | SQLite, idempotencia y reporte actualizable |
-| [Proyecto](PROYECTO/notebooks/Proyecto_Botilleria.ipynb) | Datos, regresión, test temporal y reposición |
+## 1. Finalidad y alcance
+Sistema local reproducible en Python y SQLite para apoyar decisiones semanales de reposición de inventario en una botillería pequeña. Integra registro transaccional de catálogo, compras y ventas, un pipeline ETL sin fuga temporal, comparación de redes neuronales (`MLPRegressor`) contra líneas base sencillas (*Últimos 7 días* y *Promedio 28 días*) y una regla parametrizable de sugerencia de reposición.
 
-Orden de exposición sugerido: E2 → E1 → E3 → E4 → Proyecto. Cada ejercicio identifica desarrollo, ejecución, análisis y justificación.
+El repositorio conserva además la base metodológica de la Primera Prueba (`PARTE 2/`): red MLP programada en Python estándar puro con verificación por diferencias finitas (E1), ETL trazable sobre UCI Banknote (E2), comparación pareada con `scikit-learn` (E3) e integración idempotente en SQLite (E4).
 
-## Ejecutar y comprobar
-Desde la raíz, sin activar PowerShell:
+## 2. Entregables principales
+- **Informe técnico final (PDF):** `informes/proyecto_final.pdf`
+- **Informe técnico final (LaTeX editable):** `informes/fuente_editable/proyecto_final.tex`
+- **Presentación final (PDF):** `presentaciones/proyecto_final.pdf`
+- **Presentación final (PowerPoint editable):** `presentaciones/fuente_editable/proyecto_final.pptx`
+- **Guion de defensa (15 min):** `GUION_DEFENSA_FINAL.md`
+- **Arquitectura real del proyecto:** `PROYECTO/ARQUITECTURA.md`
+
+## 3. Arquitectura del proyecto (`PROYECTO/proyecto_botilleria/`)
+- `datos_ventas.py`: ETL trazable para UCI Online Retail (DOI `10.24432/C5BW33`, CC BY 4.0) y generador de datos simulados (`demo_daily`, semilla 2026) con metadatos SHA-256.
+- `pronostico.py`: validación diaria, ingeniería de características causales, partición temporal 60/20/20 con brecha de 7 días sin fuga, transformación `log1p`, comparación `MLPRegressor` vs. baselines, persistencia (`modelo.joblib`) y cálculo `replenishment()`.
+- `app.py`: base operativa SQLite (`PRAGMA foreign_keys=ON`, restricciones `CHECK`, transacciones `BEGIN IMMEDIATE`) y servidor HTTP local (`127.0.0.1:8765`) con token CSRF.
+- `panel.py`: interfaz web local de inventario, movimientos, importación/exportación CSV, evaluación y reposición.
+
+## 4. Instalación y entorno reproducible
+Entorno verificado: **Python 3.14.4** en entorno virtual `.venv` local (VS Code + extensiones Python y Jupyter; no se usa Google Colab). Dependencias fijadas en `requirements.txt` (`numpy 2.3.5`, `pandas 2.3.3`, `scikit-learn 1.8.0`, `matplotlib 3.10.8`, `joblib 1.6.0`).
+
 ```powershell
-.\.venv\Scripts\python.exe ejecutar_notebooks.py
-.\.venv\Scripts\python.exe reproducir_todo.py --sin-pdf
+# Windows (desde la raíz del repositorio)
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
-`REPRODUCIR_JUPYTER.bat` ejecuta los seis notebooks y guarda HTML para ensayo en `vista_presentacion/` (no se versiona). `REPRODUCIR_TODO.bat` añade la regeneración de los informes y presentaciones de la propuesta original; necesita Tectonic/LaTeX. Sus documentos originales se conservan como antecedentes; el estado actual está en notebooks y PROYECTO/AVANCE_ACTUAL.md.
 
-## Proyecto operativo
-Ejecuta `PROYECTO/INICIAR_BOTILLERIA.bat` y abre http://127.0.0.1:8765. Si el puerto está ocupado, agrega `--port 8766` al lanzador.
-Incluye inventario, compras/ventas, historial, exportación, importación de ventas diarias, entrenamiento local, pronóstico, evaluación y sugerencia de reposición.
+## 5. Ejecución completa, pruebas y evidencias de entorno
+```powershell
+# 1. Guardar verificación de entorno y Git en evidencias/verificacion_entorno_git.txt
+.\.venv\Scripts\python.exe verificar_entrega_git.py
 
-**Dos fuentes separadas:** la botillería utiliza historial simulado de productos ficticios; el experimento UCI utiliza ventas abiertas de comercio británico. Ninguno acredita eficacia comercial de una botillería real. El método se selecciona con validación antes de test; se conserva la comparación aunque una referencia supere a la red.
+# 2. Pruebas unitarias e integración
+Push-Location PROYECTO
+..\.venv\Scripts\python.exe -m unittest discover -s tests -v
+..\.venv\Scripts\python.exe tests/probar_http.py
+Pop-Location
 
-## Datos y privacidad
-Los CSV agregados UCI incluidos permiten ejecutar sin volver a descargar el Excel. La receta, licencia y hash están en PROYECTO/datos/uci/fuente.json y PROYECTO/DATOS.md. No se leen identificadores de clientes. Los datos aportados y sus modelos se guardan en carpetas privadas excluidas de Git. `.venv`, cachés y base personal de demo también se excluyen.
+# 3. Reproducir experimentos y abrir panel local
+.\.venv\Scripts\python.exe PROYECTO/ejecutar_avance.py
+.\.venv\Scripts\python.exe ejecutar_notebooks.py
+cd PROYECTO && ..\.venv\Scripts\python.exe -m proyecto_botilleria.app --port 8765
+```
 
-## Documentación y entrega
-Autores y URL están en `equipo.json`; asignatura Herramientas de Ciencias de Datos y sección 491 confirmadas; carrera no informada. Repositorio: https://github.com/npaillalef/Prueba1. Las nuevas comprobaciones se guardan en `evidencias/`. Los registros anteriores describen la versión inicial y no sustituyen los nuevos.
-La asistencia de ChatGPT está declarada. Ambos integrantes deben revisar el código, declarar sus aportes y ensayar la defensa.
+## 6. Resumen de resultados reales y limitaciones
+- **UCI Online Retail (24 productos, test diario n=1.632 / semanal n=240):** `MLP (32, 16)` ganó en validación (MAE `241,71`), pero en test fue superado por *Promedio 28 días* (MAE `292,01` y WAPE `57,05%` vs. MAE `321,53` y WAPE `62,81%`; en test semanal: `288,37` vs. `290,74`). Se conserva el resultado sin re-seleccionar en test.
+- **Simulación funcional (30 productos, 365 días):** *Promedio 28 días* ganó en validación (MAE `5,15`) y test (MAE `5,99`, WAPE `15,06%` vs. MLP `7,96`).
+- **Limitaciones:** UCI proviene de comercio británico de otro dominio sin datos de quiebre de stock; la simulación es solo prueba funcional; la validación en terreno con una botillería chilena real queda como trabajo futuro.
+
+## 7. Transparencia y declaración de IA
+Se declara asistencia de **ChatGPT** y **Gemini** para estructuración modular de código, plantillas de pruebas, diseño de vistas/presentación y maquetación inicial en LaTeX. Ambos integrantes revisaron y ejecutaron localmente el código en `.venv`, validaron particiones sin fuga, métricas y pruebas automáticas, y asumen responsabilidad integral por la autoría y defensa individual.
+
+## 8. Proyecto en Jupyter y antecedentes
+Abre [Proyecto_Botilleria.ipynb](PROYECTO/notebooks/Proyecto_Botilleria.ipynb) en VS Code y selecciona el kernel **.venv (Python 3.14)**. Para registrar el kernel y preparar el entorno común usa `INSTALAR_JUPYTER.bat` desde la raíz.
+El índice [00_COMENZAR.ipynb](00_COMENZAR.ipynb) conserva el acceso a los ejercicios E1-E4 como antecedentes. La entrega final se centra en el proyecto y en los documentos de las carpetas `informes/` y `presentaciones/` de la raíz.
